@@ -2,7 +2,7 @@
 
 E1 is exploratory. It gives real-data evidence for the pre-registered negative result of Phase 3 and makes no
 confirmatory claim. Configurations are the ones hashed on 2026-12-05 (``selected_configs.phase3_v1`` in
-logs/system/frozen_plans.json); the hash is re-checked before use.
+study_plan/frozen_plans.json); the hash is re-checked before use.
 
 Variants (plan Section 6.2; engine of amendment v4):
 * ``a``      position-agnostic kNN (uncalibrated);
@@ -34,7 +34,7 @@ from ..metrics.evaluate import evaluate_category, patch_map_to_pixels
 from ..models import engine as E
 from ..utils.atomic_io import atomic_write_json, read_json
 from ..utils.checkpoint import ResumableState
-from ..utils.paths import CHECKPOINTS, CONFIGS, LOGS, RESULTS
+from ..utils.paths import CHECKPOINTS, CONFIGS, FROZEN_PLANS, RESULTS
 from ..utils.seeding import environment_fingerprint, seed_everything
 from .baseline_runner import load_rgb, load_test_category
 
@@ -46,7 +46,7 @@ VARIANTS = ("a", "c_g1", "c_gsel", "d", "e_g1", "e_gsel")
 def load_selected(name: str) -> dict:
     path = CONFIGS / "experiments" / "selected" / f"{name}.yaml"
     text = path.read_text(encoding="utf-8")
-    frozen = read_json(LOGS / "system" / "frozen_plans.json")["selected_configs"]["phase3_v1"]["files"][name]
+    frozen = read_json(FROZEN_PLANS)["selected_configs"]["phase3_v1"]["files"][name]
     if hashlib.sha256(text.encode()).hexdigest() != frozen["sha256"]:
         raise RuntimeError(f"{path} does not match its frozen hash")
     return yaml.safe_load(text)["config"]

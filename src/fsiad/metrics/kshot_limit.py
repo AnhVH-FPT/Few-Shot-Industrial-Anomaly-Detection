@@ -1,4 +1,4 @@
-"""Error of an alarm threshold that must be expected for ideal scores, and detection at a given false-alarm rate (task 5.13). Pure functions."""
+"""Error of an alarm threshold that must be expected for ideal scores, and detection at a given false-alarm rate. Pure functions."""
 from __future__ import annotations
 
 from typing import Sequence

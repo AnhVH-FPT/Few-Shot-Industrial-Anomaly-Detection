@@ -1,6 +1,6 @@
 """DPLM-AD (Liu and Xu, arXiv 2611.35541, 2026): training-free few-shot anomaly detection with position-debiased
 piecewise-linear manifolds. Re-implementation from the paper text (no public code was found); plan v4 Section 10.1
-(accepted proposal P3-pre-1). Backbone-matched to our comparison: DINOv2 ViT-B/14 at 448 x 448.
+. Backbone-matched to our comparison: DINOv2 ViT-B/14 at 448 x 448.
 
 Stages, as described in the paper:
 1. Positional subspace: 12 semantic-free probe images (3 uniform gray levels, 4 linear gradients, 2 radial

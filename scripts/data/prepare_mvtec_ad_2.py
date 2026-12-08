@@ -1,4 +1,4 @@
-"""Task 5.7: extract MVTec AD 2, build the manifest, the fixed image sets of H6 and the few-shot splits, and audit the files.
+"""Extract MVTec AD 2, build the manifest, the fixed image sets of H6 and the few-shot splits, and audit the files.
 
 Image sets (plan v6, Section 12.2), decided by folder and by the lighting label in the file name only:
   primary_normal         validation/good and test_public/good, regular lighting
@@ -24,7 +24,6 @@ import _bootstrap  # noqa: F401
 from fsiad.data.audit import audit_dataset
 from fsiad.data.manifest import Sample, write_manifest
 from fsiad.data.splits import file_sha256, generate_splits
-from fsiad.reporting.checklist import record_task
 from fsiad.utils.atomic_io import atomic_write_json
 from fsiad.utils.config import load_config
 from fsiad.utils.logging_utils import get_logger
@@ -123,13 +122,7 @@ def main() -> None:
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     log.info(f"MVTec AD 2: {len(rows)} images, {len(issues)} issues, count mismatches {mismatch}, image sets {n_sets}")
     if issues or mismatch:
-        raise SystemExit("stop and report to the PI before any score is computed (plan v6, Section 12.5)")
-    record_task("5.7", "[DONE]", evidence=(
-        f"MVTec AD 2 (CC BY-NC-SA 4.0, downloaded with PI permission 2026-12-07): {len(rows)} public images in {len(sets)} categories, "
-        f"counts equal the published table, 0 integrity issues; {len(files)} split files; image sets: {n_sets['primary_normal']} primary "
-        f"normal, {n_sets['lighting_shift_normal']} lighting-shift normal, {n_sets['primary_anomalous']} primary anomalous."),
-        files=[MANIFEST, f"data/splits/{DS}/", "outputs/results/mvtec_ad_2_audit.json", "scripts/data/download_mvtec_ad_2.py",
-               "scripts/data/prepare_mvtec_ad_2.py"], log=log)
+        raise SystemExit("stop: the files differ from the published counts (plan v6, Section 12.5)")
 
 
 if __name__ == "__main__":

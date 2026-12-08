@@ -1,4 +1,4 @@
-"""DINOv2-PCA foreground masks for the synthetic proxy v1.1 (accepted proposal P2-4).
+"""DINOv2-PCA foreground masks for the synthetic proxy v1.1.
 
 The v1.0 generator located objects with an Otsu threshold on the color distance to the border color. On some
 categories (e.g., MVTec AD transistor), this marked the printed-circuit background as the object, so that

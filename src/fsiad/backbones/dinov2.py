@@ -4,7 +4,7 @@ Loads official weights via ``torch.hub`` (facebookresearch/dinov2) from the proj
 directory ``data/weights/torch_hub`` (see fsiad.utils.paths.TORCH_HUB), so no network access is needed
 once the folder is copied. Returns patch tokens of selected transformer blocks, in fp16 on GPU by
 default to respect the 8 GB VRAM budget. Layer choice must be made on val_normal / synthetic
-validation data only (CLAUDE.md §3).
+validation data only.
 
 Two input pipelines are provided:
 

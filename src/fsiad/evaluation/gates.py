@@ -9,14 +9,13 @@
 """
 from __future__ import annotations
 
-import json
 import math
 
 import numpy as np
 
 from ..data.splits import load_split
 from ..utils.atomic_io import read_json
-from ..utils.paths import DATA_RAW, LIT_CURATED
+from ..utils.paths import DATA_RAW
 from .baseline_runner import compute_unit, load_test_category, result_path
 
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
@@ -24,11 +23,9 @@ IMAGE_EXT = {".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff"}
 
 def published_reference(cite_key: str = "damm2025anomalydino", method: str = "AnomalyDINO-S (448)",
                         dataset: str = "mvtec_ad", k: int = 1) -> dict:
-    data = json.loads((LIT_CURATED / "extracted_results.json").read_text(encoding="utf-8"))
-    for e in data["entries"]:
-        if e.get("cite_key") == cite_key and e.get("method") == method and e.get("dataset") == dataset and e.get("k_shot") == k:
-            return e
-    raise KeyError("published reference not found in extracted_results.json")
+    """AnomalyDINO paper (Damm et al., WACV 2025), page 6, Table 2: image AUROC in percent with one support."""
+    return {"cite_key": cite_key, "method": method, "dataset": dataset, "k_shot": k, "page": 6, "table": "Table 2",
+            "excerpts": ["AnomalyDINO-S (448) 96.5"], "metrics_pct": {"image_auroc": {"mean": 96.5}}}
 
 
 def published_protocol_gate(build_method, log, runs: int = 3, tolerance: float = 1.0) -> dict:

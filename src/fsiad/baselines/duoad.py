@@ -1,7 +1,7 @@
 """DuoAD (Tang et al., 2026; arXiv 2607.23924), re-implemented from the official release code.
 
 Official code: github.com/inventec-ai-center/DuoAD (AGPL-3.0), read under data/archives/baseline_code/DuoAD and
-never executed (CLAUDE.md §7). The re-implementation follows the release pipeline `DuoADPipeline`
+never executed. The re-implementation follows the release pipeline `DuoADPipeline`
 (pipeline_attentionad.py, built on PatchIAD and PatchEAD) with the README defaults for DINOv2:
 
 * square 448 x 448 input (bicubic, ImageNet normalization, no center crop);
@@ -17,7 +17,7 @@ Deviations (documented in baseline_availability.json):
 1. Backbone: DINOv2 ViT-B/14 *without* registers (local, verified weights); the release example uses the
    Hugging Face ``dinov2-with-registers-base``. The saliency therefore skips one prefix token instead of five.
 2. Augmentation analysis runs on the K support images of the unit. The release default analyses 30 *test* images
-   (transductive, forbidden by CLAUDE.md §3.4), and its "train" option draws 30 training normals, which would turn a
+   (transductive, forbidden by the study protocol), and its "train" option draws 30 training normals, which would turn a
    K-shot method into a (K + 30)-shot one (§3.3). With K = 1 the inter-image similarity is undefined; as in the
    release code (mean of an empty set), no augmentation is then selected.
 3. fp16 inference; pixel maps go through the shared harness (bilinear upsampling to native resolution and

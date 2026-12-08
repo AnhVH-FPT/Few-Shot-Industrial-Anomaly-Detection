@@ -1,4 +1,4 @@
-"""Alarm-threshold rules that need no anomalous image (task 5.12). Pure functions, no file access.
+"""Alarm-threshold rules that need no anomalous image. Pure functions, no file access.
 
 Inputs: ``ref`` = leave-one-support-out scores of the target category; source pool = (ref, val_normal scores) of every source
 category. Each rule returns a threshold on the RAW score of the target category; an image raises an alarm if its score is higher.

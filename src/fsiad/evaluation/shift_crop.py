@@ -1,4 +1,4 @@
-"""Accepted proposal P4-3 (task 5.9): camera-shift robustness without artificial borders. Descriptive; no hypothesis.
+"""Camera-shift robustness without artificial borders. Descriptive; no hypothesis.
 
 The Phase 4 "shift" filled the uncovered border by reflection, which created structure that dominated the image score.
 Here all images are cut to the same central window, MARGIN of the width and height away from every side:

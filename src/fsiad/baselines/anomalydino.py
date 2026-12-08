@@ -53,7 +53,7 @@ def background_mask(tokens: np.ndarray, grid: tuple[int, int], threshold: float 
 
 @torch.inference_mode()
 def first_component_gpu(tokens: torch.Tensor, max_iter: int = 300, tol: float = 1e-6) -> np.ndarray:
-    """Projection on the first principal component, computed on the device of ``tokens`` (accepted proposal P4-4).
+    """Projection on the first principal component, computed on the device of ``tokens``.
 
     Power iteration on the centered Gram matrix with a fixed start vector; if it has not converged after ``max_iter``
     steps, the exact symmetric eigensolver is used. The sign follows scikit-learn: the loading with the largest absolute

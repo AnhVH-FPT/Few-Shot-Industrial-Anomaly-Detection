@@ -1,6 +1,6 @@
 """Download MPDD (CC BY-NC-SA 4.0) from the authors' public SharePoint share (link in github.com/stepanje/MPDD).
 
-Downloaded with PI permission (chat, 2026-12-02). Files are stored untouched under data/archives/mpdd/MPDD/ and a
+Downloaded from the publisher. Files are stored untouched under data/archives/mpdd/MPDD/ and a
 SHA-256 list is written next to them. Resumable: existing files with the expected size are skipped.
 
 Usage (from repository root):

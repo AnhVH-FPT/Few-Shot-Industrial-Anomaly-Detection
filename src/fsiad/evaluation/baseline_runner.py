@@ -8,7 +8,7 @@ atomically per category to
 
     outputs/results/baselines/<method>/<dataset>/k<K>/seed<seed>/<category>.json
 
-No result of this module is ever used for selection (CLAUDE.md §3); baselines run with fixed published settings.
+No result of this module is ever used for selection; baselines run with fixed published settings.
 """
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ from ..utils.seeding import seed_everything
 BASELINE_RESULTS = RESULTS / "baselines"
 MANIFESTS = {"mvtec_ad": "data/processed/manifests/mvtec_ad.csv", "visa": "data/processed/manifests/visa.csv",
              "mpdd": "data/processed/manifests/mpdd.csv",
-             "mvtec_ad_2": "data/processed/manifests/mvtec_ad_2.csv"}   # MPDD added in Phase 2 (task 2.8)
+             "mvtec_ad_2": "data/processed/manifests/mvtec_ad_2.csv"}   # MPDD added in Phase 2
 
 
 def load_rgb(relpath: str) -> np.ndarray:

@@ -1,4 +1,4 @@
-"""Task 5.12: image scores of four detectors for the threshold study. EXPLORATORY: designed on 2026-12-07 after the verdicts of
+"""Image scores of four detectors for the threshold study. EXPLORATORY: designed on 2026-12-07 after the verdicts of
 H3' and H6 were known; every target dataset had been used before. It changes no verdict.
 
 For every detector, dataset, category, seed and K in {2, 4, 8} one file holds

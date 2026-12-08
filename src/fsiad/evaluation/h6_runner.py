@@ -2,7 +2,7 @@
 
 For every (K, seed, category) the raw image scores of three fixed image sets and the image-level support normalizer are
 written to outputs/results/h6/units/. The image sets, the manifest and the transferred thresholds were hashed into
-logs/system/frozen_plans.json ("h6_inputs") before this module scored any image; ``run`` refuses to start if a hash differs.
+study_plan/frozen_plans.json ("h6_inputs") before this module scored any image; ``run`` refuses to start if a hash differs.
 
 ``CoarsePrimary`` is the primary system of Phase 4 without the fine view of foveation, which H6 does not use.
 ``reproduction_gate`` shows that it gives the same image scores and normalizers as the stored Phase 4 files.
@@ -70,7 +70,7 @@ class CoarsePrimary(FoveatedPrimary):
 def verify_inputs() -> dict:
     rec = (read_json(FROZEN_PLANS) or {}).get("h6_inputs")
     if not rec:
-        raise PermissionError("H6 inputs are not frozen; run scripts/experiments/freeze_h6_inputs.py first")
+        raise PermissionError("H6 inputs are not frozen; run scripts/thresholds/freeze_h6_inputs.py first")
     for path, digest in rec["files"].items():
         if file_sha256(PROJECT_ROOT / path) != digest:
             raise PermissionError(f"H6 input changed after the freeze: {path}")

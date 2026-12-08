@@ -1,4 +1,4 @@
-"""Synthetic proxy v2.0 (plan amendment v3, Section 9.2; accepted proposal P2-9).
+"""Synthetic proxy v2.0 (plan amendment v3, Section 9.2).
 
 Proxy v1.1 geometric anomalies (30-80% displacement, 30-180 degree rotation) were detected almost perfectly by every
 baseline, so the proxy could not see the geometric effect the proposed method targets. v2.0 keeps the v1.1

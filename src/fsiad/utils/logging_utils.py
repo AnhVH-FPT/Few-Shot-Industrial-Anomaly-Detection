@@ -1,4 +1,4 @@
-"""Logging to logs/system/master.log (all pipelines) and optional per-run logs."""
+"""Logging to logs/master.log (all pipelines) and optional per-run logs."""
 from __future__ import annotations
 
 import logging
@@ -6,9 +6,9 @@ import sys
 import time
 from pathlib import Path
 
-from .paths import SYSTEM_LOGS
+from .paths import LOGS
 
-MASTER_LOG = SYSTEM_LOGS / "master.log"
+MASTER_LOG = LOGS / "master.log"
 _FMT = "%(asctime)sZ | %(levelname)-7s | %(name)s | %(message)s"
 
 

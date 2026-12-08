@@ -95,7 +95,7 @@ class PatchCore(Baseline):
 
 
 class PatchCoreNative(PatchCore):
-    """PatchCore under its native protocol (accepted proposal P2-6, sensitivity row).
+    """PatchCore under its native protocol.
 
     Differences from ``PatchCore`` (both follow the official code):
     * preprocessing: resize to 256 x 256, then center crop 224 x 224 (official ``MVTecDataset`` transforms);

@@ -65,7 +65,7 @@ class LockedTestSet(Dataset):
     def __init__(self, manifest_path: str, category: str, transform=None, mask_transform=None, *, i_am_final_evaluation: bool = False):
         if not i_am_final_evaluation:
             raise PermissionError(
-                "The test split is locked (CLAUDE.md §3). Instantiate LockedTestSet only from the final "
+                "The test split is locked. Instantiate LockedTestSet only from the final "
                 "evaluation entry point with i_am_final_evaluation=True."
             )
         self.rows: list[Sample] = [r for r in read_manifest(manifest_path) if r.category == category and r.split == "test"]

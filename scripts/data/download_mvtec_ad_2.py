@@ -1,6 +1,6 @@
 """Download MVTec AD 2 (CC BY-NC-SA 4.0) from the publisher's server to data/archives/mvtec_ad_2/.
 
-Downloaded with PI permission (chat, 2026-12-07; plan v6, Section 12). The archive is kept untouched. A partial file is
+Downloaded from the publisher. The archive is kept untouched. A partial file is
 continued with HTTP range requests, and the server's ETag is checked so that two different files are never joined.
 
 Usage (from repository root):

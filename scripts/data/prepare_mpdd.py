@@ -1,6 +1,6 @@
-"""Phase 2 / Task 2.8 (accepted proposal P0-1): organize MPDD, audit it and create fixed few-shot splits.
+"""Organize MPDD, audit it and create fixed few-shot splits.
 
-MPDD (CC BY-NC-SA 4.0) was downloaded with PI permission (2026-12-02) by scripts/data/download_mpdd.py into
+MPDD (CC BY-NC-SA 4.0) was downloaded from the publisher by scripts/data/download_mpdd.py into
 data/archives/mpdd/MPDD (untouched). data/raw/mpdd is a hard-linked view of it (zero extra disk). The splits follow the
 same protocol as MVTec AD and VisA (configs/data/fewshot_protocol.yaml) and are indexed in data/splits/mpdd/index.json,
 separately from the frozen MVTec AD / VisA index, which is left unchanged.
@@ -19,7 +19,6 @@ import _bootstrap  # noqa: F401
 from fsiad.data.audit import audit_dataset
 from fsiad.data.manifest import build_mvtec_manifest, write_manifest
 from fsiad.data.splits import file_sha256, generate_splits
-from fsiad.reporting.checklist import record_task
 from fsiad.utils.atomic_io import atomic_write_json
 from fsiad.utils.config import load_config
 from fsiad.utils.logging_utils import get_logger
@@ -74,13 +73,6 @@ def main() -> None:
                "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())}
     atomic_write_json(RESULTS / "mpdd_audit.json", summary)
     log.info(f"MPDD: {len(rows)} images, {len(files)} split files, {n_issues} integrity issues")
-    if n_issues == 0:
-        record_task("2.8", "[DONE]",
-                    evidence=(f"MPDD (CC BY-NC-SA 4.0, downloaded with PI permission 2026-12-02): {len(rows)} images in "
-                              f"{len(audit)} categories, 0 integrity issues; {len(files)} nested split files with disjoint "
-                              "val_normal pools (same protocol as MVTec AD / VisA), indexed in data/splits/mpdd/index.json."),
-                    files=["data/processed/manifests/mpdd.csv", "data/splits/mpdd/", "outputs/results/mpdd_audit.json",
-                           "scripts/data/download_mpdd.py", "scripts/data/prepare_mpdd.py"], log=log)
 
 
 if __name__ == "__main__":
