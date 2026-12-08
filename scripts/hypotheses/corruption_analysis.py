@@ -1,4 +1,4 @@
-"""(descriptive): corruption robustness of the primary system. Reads
+"""Descriptive analysis: corruption robustness of the primary system. Reads
 outputs/results/phase4/{corruption,foveation}/ (the clean reference is B = 0 of the same run).
 Output: outputs/results/phase4/corruption_summary.json (I-AUROC and AUPRO in %, mean over seeds of category means).
 """

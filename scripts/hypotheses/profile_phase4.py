@@ -1,4 +1,4 @@
-"""(matched-latency budget B*) and 4.5 (H4' edge-GPU profiling), plan v5 Sections 11.4-11.5.
+"""Matched-latency budget B* and edge-GPU profiling (H4'), plan v5 Sections 11.4-11.5.
 
 No test image is read: queries are the val_normal images of the profiling units, supports are the fixed splits.
 

@@ -411,6 +411,27 @@ def main() -> None:
           [r"$K$ & $\alpha$ & Test noise & Simulation & AnomalyDINO & PatchCore & WinCLIP+ & SubspaceAD \\"], rows, star=True, size=r"\tabfont",
           foot=r"\textsuperscript{a}Above the 95\% range of the simulation")
 
+    # operating points of the single detectors: the figures show only means over the detectors
+    rows, show = [], ("raw", "ratio", "median_iqr", "support_t")
+    for k in KS:
+        for r in show:
+            for d, dk in DKEY.items():
+                for nm, f in (("far", "mean_far"), ("p90", "p90_far"), ("det", "detection_rate")):
+                    V.p(f"opd.{nm}.{RKEY[r]}.{dk}.k{k}", kb[f"{d}|k{k}|a0.1|{r}"][f], sk)
+            if k != 4:
+                rows.append((f"{k}" if r == "raw" else "") + f" & {RTEX[r]} & " +
+                            " & ".join(V.v[f"opd.{nm}.{RKEY[r]}.{dk}.k{k}"]["value"] for dk in DKEY.values() for nm in ("far", "p90", "det")) + r" \\")
+        if k == 2:
+            rows.append(r"\midrule")
+    table("detectors", r"Operating points of each detector at a nominal 10\%, mean over six transfers and five support sets (\%). P90: false-alarm rate that one case in ten exceeds. "
+          r"Det.: defective images detected", "llrrrrrrrrrrrr",
+          [" & & " + " & ".join(rf"\multicolumn{{3}}{{c}}{{{n}}}" for n in DET.values()) + r" \\", r"\cmidrule{3-5}\cmidrule{6-8}\cmidrule{9-11}\cmidrule{12-14}",
+           r"$K$ & Rule" + " & FAR & P90 & Det." * 4 + r" \\"], rows, star=True)
+    o = [float(V.v[f"opd.far.t.{dk}.k8"]["value"]) for dk in DKEY.values()]
+    V.put("opd.far.t.k8.min", min(o), sk), V.put("opd.far.t.k8.max", max(o), sk)
+    o = [float(V.v[f"opd.det.t.{dk}.k8"]["value"]) for dk in DKEY.values()]
+    V.put("opd.det.t.k8.min", min(o), sk), V.put("opd.det.t.k8.max", max(o), sk)
+
     zero = {(d, k): sum(max(u["ref"]) - min(u["ref"]) < 1e-8 for ds in DS for c in cats[ds] for s in d1["seeds"] for u in [unit(d, ds, k, s, c)]) for d in DET for k in KS}
     assert all(z == 0 for (d, k), z in zero.items() if (d, k) != ("patchcore_wrn50", 2)), zero
     V.put("zero.patchcore.k2", zero["patchcore_wrn50", 2], "threshold_study/units/ (reference scores)")
