@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "method": "patchcore_wrn50_native",
+  "dataset": "visa",
+  "category": "candle",
+  "k": 4,
+  "seed": 789,
+  "config": {
+    "method": "PatchCore",
+    "backbone": "wide_resnet50_2 (IMAGENET1K_V1)",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "image_size": 224,
+    "resize": "256x256, center crop 224x224",
+    "patchsize": 3,
+    "embed_dim": 1024,
+    "coreset_ratio": 0.1,
+    "knn": "1-NN squared L2",
+    "image_score": "max patch score",
+    "fp16": false,
+    "provenance": "re-implementation of official code (github.com/amazon-science/patchcore-inspection), native protocol",
+    "coreset": "approximate greedy (128-d projection, 10 starts)",
+    "out_of_crop_border": "minimum crop score"
+  },
+  "config_hash": "4045fa91b3545618",
+  "metrics": {
+    "image_auroc": 0.9164,
+    "image_ap": 0.9086441097898196,
+    "image_f1_max": 0.8596491228070174,
+    "pixel_auroc": 0.9846181290901214,
+    "aupro": 0.9607926830656807,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 655,
+        "aupro": 0.9612341175869632,
+        "pixel_auroc": 0.9852086611230569
+      },
+      "0.1-1%": {
+        "n_regions": 53,
+        "aupro": 0.9583428094603241,
+        "pixel_auroc": 0.9868333718427574
+      },
+      ">1%": {
+        "n_regions": 6,
+        "aupro": 0.9342432980063181,
+        "pixel_auroc": 0.9801552930956081
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 37,
+        "image_auroc": 0.9051351351351352
+      },
+      "0.1-1%": {
+        "n_anomalous": 57,
+        "image_auroc": 0.9187719298245614
+      },
+      ">1%": {
+        "n_anomalous": 6,
+        "image_auroc": 0.9633333333333334
+      }
+    },
+    "defect_type_auroc": {
+      "chunk of wax missing": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9099999999999999
+      },
+      "chunk of wax missing,damaged corner of packaging,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.91
+      },
+      "chunk of wax missing,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.95
+      },
+      "chunk of wax missing,foreign particals on candle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.97
+      },
+      "damaged corner of packaging": {
+        "n_anomalous": 18,
+        "image_auroc": 0.8994444444444445
+      },
+      "damaged corner of packaging,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.71
+      },
+      "damaged corner of packaging,different colour spot,other": {
+        "n_anomalous": 1,
+        "image_auroc": 0.9299999999999999
+      },
+      "damaged corner of packaging,extra wax in candle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.98
+      },
+      "damaged corner of packaging,foreign particals on candle": {
+        "n_anomalous": 2,
+        "image_auroc": 1.0
+      },
+      "damaged corner of packaging,weird candle wick": {
+        "n_anomalous": 1,
+        "image_auroc": 0.7
+      },
+      "different colour spot": {
+        "n_anomalous": 15,
+        "image_auroc": 0.866
+      },
+      "different colour spot,foreign particals on candle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.84
+      },
+      "different colour spot,wax melded out of the candle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.95
+      },
+      "extra wax in candle": {
+        "n_anomalous": 9,
+        "image_auroc": 0.97
+      },
+      "foreign particals on candle": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9733333333333333
+      },
+      "foreign particals on candle,wax melded out of the candle": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "wax melded out of the candle": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9758333333333333
+      },
+      "weird candle wick": {
+        "n_anomalous": 9,
+        "image_auroc": 0.8433333333333333
+      },
+      "weird candle wick,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.89
+      }
+    },
+    "n_images": 200,
+    "n_regions": 714
+  },
+  "profile": {
+    "fit_seconds": 0.8720073000004049,
+    "score_seconds_per_image": 0.001963041500021063,
+    "test_feature_seconds_per_image": 0.02854690150001261,
+    "approx_latency_ms_per_image": 30.509943000033672,
+    "peak_vram_allocated_gb_fit_and_score": 0.3669114112854004,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T05:06:39Z"
+}

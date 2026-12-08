@@ -1,0 +1,201 @@
+{
+  "rule": "and declared before rendering:\n\n1. Categories: per dataset, the three categories with the largest I-AUROC deficit of the primary system relative to\n   the best other core system of the D1 benchmark (category means over seeds at K = 1; outputs/results/d1_benchmark.json).\n2. Images: in each selected category, at K = 1 and seed 42, the highest-scoring normal test image (false alarm) and\n   the lowest-scoring anomalous test image (miss) of the primary system.\n3. Panels: image with ground-truth contour; primary-system map (448 px); foveated map at B*; single 672-px map.\n   Maps are shown after the shared upsampling and smoothing, each with its own color range.\n\nOutput: outputs/figures/phase4/failure_cases_<dataset>.{pdf,png} and outputs/results/phase4/failure_cases.json.",
+  "B_star": 8,
+  "datasets": {
+    "mvtec_ad": [
+      {
+        "category": "transistor",
+        "primary_iauroc": 0.7798750000000001,
+        "best_system": "winclip_plus",
+        "best_iauroc": 0.8845000000000001,
+        "deficit": 0.10462499999999997,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mvtec_ad/transistor/test/good/031.png",
+            "primary_image_score": 0.4751220703125,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mvtec_ad/transistor/test/misplaced/006.png",
+            "primary_image_score": 0.26767578125,
+            "defect_type": "misplaced"
+          }
+        ]
+      },
+      {
+        "category": "wood",
+        "primary_iauroc": 0.9819298245614035,
+        "best_system": "dplmad_vitb14",
+        "best_iauroc": 0.9982456140350878,
+        "deficit": 0.016315789473684283,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mvtec_ad/wood/test/good/012.png",
+            "primary_image_score": 0.4859619140625,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mvtec_ad/wood/test/hole/005.png",
+            "primary_image_score": 0.341845703125,
+            "defect_type": "hole"
+          }
+        ]
+      },
+      {
+        "category": "grid",
+        "primary_iauroc": 0.9852965747702589,
+        "best_system": "dplmad_vitb14",
+        "best_iauroc": 1.0,
+        "deficit": 0.014703425229741107,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mvtec_ad/grid/test/good/020.png",
+            "primary_image_score": 0.477099609375,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mvtec_ad/grid/test/glue/008.png",
+            "primary_image_score": 0.376904296875,
+            "defect_type": "glue"
+          }
+        ]
+      }
+    ],
+    "visa": [
+      {
+        "category": "cashew",
+        "primary_iauroc": 0.75922,
+        "best_system": "patchcore_wrn50",
+        "best_iauroc": 0.94512,
+        "deficit": 0.18589999999999995,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/visa/cashew/Data/Images/Normal/309.JPG",
+            "primary_image_score": 0.6138671875,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/visa/cashew/Data/Images/Anomaly/067.JPG",
+            "primary_image_score": 0.197119140625,
+            "defect_type": "small holes"
+          }
+        ]
+      },
+      {
+        "category": "pcb1",
+        "primary_iauroc": 0.8517399999999998,
+        "best_system": "anomalydino_vitb14_no_aug",
+        "best_iauroc": 0.94041,
+        "deficit": 0.08867000000000014,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/visa/pcb1/Data/Images/Normal/0552.JPG",
+            "primary_image_score": 0.33680138221153844,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/visa/pcb1/Data/Images/Anomaly/058.JPG",
+            "primary_image_score": 0.20909705528846154,
+            "defect_type": "missing"
+          }
+        ]
+      },
+      {
+        "category": "candle",
+        "primary_iauroc": 0.90905,
+        "best_system": "winclip_plus",
+        "best_iauroc": 0.9658000000000001,
+        "deficit": 0.05675000000000008,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/visa/candle/Data/Images/Normal/0427.JPG",
+            "primary_image_score": 0.4299094460227273,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/visa/candle/Data/Images/Anomaly/039.JPG",
+            "primary_image_score": 0.2571466619318182,
+            "defect_type": "weird candle wick"
+          }
+        ]
+      }
+    ],
+    "mpdd": [
+      {
+        "category": "bracket_brown",
+        "primary_iauroc": 0.4953242835595777,
+        "best_system": "anomalydino_vitb14_no_aug",
+        "best_iauroc": 0.5572398190045249,
+        "deficit": 0.06191553544494721,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mpdd/bracket_brown/test/good/016.png",
+            "primary_image_score": 0.4742919921875,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mpdd/bracket_brown/test/parts_mismatch/000.png",
+            "primary_image_score": 0.18603515625,
+            "defect_type": "parts_mismatch"
+          }
+        ]
+      },
+      {
+        "category": "bracket_white",
+        "primary_iauroc": 0.6182222222222222,
+        "best_system": "duoad_vitb14",
+        "best_iauroc": 0.6677777777777778,
+        "deficit": 0.049555555555555575,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mpdd/bracket_white/test/good/028.png",
+            "primary_image_score": 0.6360107421875,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mpdd/bracket_white/test/scratches/008.png",
+            "primary_image_score": 0.4114501953125,
+            "defect_type": "scratches"
+          }
+        ]
+      },
+      {
+        "category": "tubes",
+        "primary_iauroc": 0.9355072463768115,
+        "best_system": "dplmad_vitb14",
+        "best_iauroc": 0.9586956521739131,
+        "deficit": 0.023188405797101574,
+        "images": [
+          {
+            "kind": "false alarm",
+            "path": "data/raw/mpdd/tubes/test/good/016.png",
+            "primary_image_score": 0.3491943359375,
+            "defect_type": "good"
+          },
+          {
+            "kind": "miss",
+            "path": "data/raw/mpdd/tubes/test/anomalous/016.png",
+            "primary_image_score": 0.241455078125,
+            "defect_type": "anomalous"
+          }
+        ]
+      }
+    ]
+  }
+}

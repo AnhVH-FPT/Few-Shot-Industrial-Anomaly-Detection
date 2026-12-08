@@ -1,0 +1,138 @@
+{
+  "schema_version": 1,
+  "method": "dplmad_vitb14",
+  "dataset": "visa",
+  "category": "pcb1",
+  "k": 8,
+  "seed": 2026,
+  "config": {
+    "method": "DPLM-AD",
+    "backbone": "dinov2_vitb14",
+    "resolution": 448,
+    "blocks_0based": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "positional_rank_s": 32,
+    "M": 12,
+    "tau": 0.95,
+    "r_max": 192,
+    "oas_clip": [
+      0.01,
+      0.95
+    ],
+    "diffusion": {
+      "w_g": 5,
+      "tau_g": 0.1,
+      "eta": 0.5,
+      "T": 3
+    },
+    "aug_count": 30,
+    "no_aug_categories": [
+      "transistor"
+    ],
+    "image_score": "mean top 1% of map",
+    "fp16": true,
+    "provenance": "re-implementation from the paper (arXiv 2611.35541); no public code found",
+    "n_clusters": 12
+  },
+  "config_hash": "da6eb60e0a72317f",
+  "metrics": {
+    "image_auroc": 0.9048,
+    "image_ap": 0.8601191697048871,
+    "image_f1_max": 0.8640776699029127,
+    "pixel_auroc": 0.9951210127998666,
+    "aupro": 0.9618280645206592,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 199,
+        "aupro": 0.9622521229872855,
+        "pixel_auroc": 0.9899389075189375
+      },
+      "0.1-1%": {
+        "n_regions": 87,
+        "aupro": 0.9557635645241582,
+        "pixel_auroc": 0.9869778900224877
+      },
+      ">1%": {
+        "n_regions": 18,
+        "aupro": 0.9864516125671595,
+        "pixel_auroc": 0.9970290220192365
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 3,
+        "image_auroc": 0.7900000000000001
+      },
+      "0.1-1%": {
+        "n_anomalous": 84,
+        "image_auroc": 0.8971428571428572
+      },
+      ">1%": {
+        "n_anomalous": 13,
+        "image_auroc": 0.9807692307692307
+      }
+    },
+    "defect_type_auroc": {
+      "bent": {
+        "n_anomalous": 14,
+        "image_auroc": 0.9221428571428572
+      },
+      "bent,melt": {
+        "n_anomalous": 1,
+        "image_auroc": 0.94
+      },
+      "melt": {
+        "n_anomalous": 46,
+        "image_auroc": 0.9030434782608696
+      },
+      "melt,missing": {
+        "n_anomalous": 1,
+        "image_auroc": 0.61
+      },
+      "melt,scratch": {
+        "n_anomalous": 5,
+        "image_auroc": 0.908
+      },
+      "melt,scratch,missing": {
+        "n_anomalous": 1,
+        "image_auroc": 0.95
+      },
+      "missing": {
+        "n_anomalous": 17,
+        "image_auroc": 0.8811764705882352
+      },
+      "scratch": {
+        "n_anomalous": 14,
+        "image_auroc": 0.9292857142857143
+      },
+      "scratch,missing": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 200,
+    "n_regions": 304
+  },
+  "profile": {
+    "fit_seconds": 11.040934800010291,
+    "score_seconds_per_image": 0.02223778100000345,
+    "test_feature_seconds_per_image": 0.03541381800001545,
+    "approx_latency_ms_per_image": 57.6515990000189,
+    "peak_vram_allocated_gb_fit_and_score": 3.685966968536377,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-06T04:23:35Z"
+}

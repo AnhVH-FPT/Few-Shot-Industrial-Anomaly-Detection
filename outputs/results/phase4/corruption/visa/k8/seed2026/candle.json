@@ -1,0 +1,414 @@
+{
+  "dataset": "visa",
+  "category": "candle",
+  "k": 8,
+  "seed": 2026,
+  "system": {
+    "system": "foveated anomalydino_vitb14_agnostic (plan v5, Section 11.4)",
+    "coarse_resolution": 448,
+    "fine_short_side": 896,
+    "tile_px": 224,
+    "budgets": [
+      0,
+      2,
+      4,
+      8,
+      16
+    ],
+    "rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "normalization": "median/IQR of leave-one-support-out (K>=2) or 2x2 spatial-block (K=1) patch scores per scale",
+    "fusion": "max inside refined tiles",
+    "control": "single 672-px pass of the primary system"
+  },
+  "normalizers": {
+    "coarse": [
+      0.0361328125,
+      0.03271484375
+    ],
+    "fine": [
+      0.10205078125,
+      0.052734375
+    ],
+    "image": [
+      0.18330522017045453,
+      0.017633611505681795
+    ],
+    "n_reference_units": 8
+  },
+  "fit_seconds": 10.27534580000065,
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-06T18:40:45Z",
+  "corruptions": {
+    "blur": {
+      "image_auroc": 0.9109000000000002,
+      "image_ap": 0.9044780869479411,
+      "image_f1_max": 0.8454545454545456,
+      "pixel_auroc": 0.9597738755981963,
+      "aupro": 0.926025886374184,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 655,
+          "aupro": 0.9296888994152063,
+          "pixel_auroc": 0.9509490561980396
+        },
+        "0.1-1%": {
+          "n_regions": 53,
+          "aupro": 0.87556858515789,
+          "pixel_auroc": 0.9447635236573445
+        },
+        ">1%": {
+          "n_regions": 6,
+          "aupro": 0.9718531234731946,
+          "pixel_auroc": 0.9916579406179044
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 37,
+          "image_auroc": 0.8983783783783783
+        },
+        "0.1-1%": {
+          "n_anomalous": 57,
+          "image_auroc": 0.9105263157894737
+        },
+        ">1%": {
+          "n_anomalous": 6,
+          "image_auroc": 0.9916666666666667
+        }
+      },
+      "defect_type_auroc": {
+        "chunk of wax missing": {
+          "n_anomalous": 12,
+          "image_auroc": 0.8641666666666666
+        },
+        "chunk of wax missing,damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.95
+        },
+        "chunk of wax missing,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.99
+        },
+        "chunk of wax missing,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.99
+        },
+        "damaged corner of packaging": {
+          "n_anomalous": 18,
+          "image_auroc": 0.9202777777777778
+        },
+        "damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.78
+        },
+        "damaged corner of packaging,different colour spot,other": {
+          "n_anomalous": 1,
+          "image_auroc": 0.89
+        },
+        "damaged corner of packaging,extra wax in candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.9
+        },
+        "damaged corner of packaging,foreign particals on candle": {
+          "n_anomalous": 2,
+          "image_auroc": 0.9750000000000001
+        },
+        "damaged corner of packaging,weird candle wick": {
+          "n_anomalous": 1,
+          "image_auroc": 0.96
+        },
+        "different colour spot": {
+          "n_anomalous": 15,
+          "image_auroc": 0.856
+        },
+        "different colour spot,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.75
+        },
+        "different colour spot,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.655
+        },
+        "extra wax in candle": {
+          "n_anomalous": 9,
+          "image_auroc": 0.9844444444444445
+        },
+        "foreign particals on candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.985
+        },
+        "foreign particals on candle,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "wax melded out of the candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9908333333333332
+        },
+        "weird candle wick": {
+          "n_anomalous": 9,
+          "image_auroc": 0.8077777777777777
+        },
+        "weird candle wick,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.6599999999999999
+        }
+      },
+      "n_images": 200,
+      "n_regions": 714
+    },
+    "dark": {
+      "image_auroc": 0.94725,
+      "image_ap": 0.9451837823012249,
+      "image_f1_max": 0.8975609756097561,
+      "pixel_auroc": 0.9845995837064215,
+      "aupro": 0.8999238294155129,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 655,
+          "aupro": 0.8956865431449755,
+          "pixel_auroc": 0.9288253977120767
+        },
+        "0.1-1%": {
+          "n_regions": 53,
+          "aupro": 0.9431974329895532,
+          "pixel_auroc": 0.9895584369178027
+        },
+        ">1%": {
+          "n_regions": 6,
+          "aupro": 0.9802440823784977,
+          "pixel_auroc": 0.9940718136100628
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 37,
+          "image_auroc": 0.9312162162162161
+        },
+        "0.1-1%": {
+          "n_anomalous": 57,
+          "image_auroc": 0.9524561403508771
+        },
+        ">1%": {
+          "n_anomalous": 6,
+          "image_auroc": 0.9966666666666667
+        }
+      },
+      "defect_type_auroc": {
+        "chunk of wax missing": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9650000000000001
+        },
+        "chunk of wax missing,damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.96
+        },
+        "chunk of wax missing,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "chunk of wax missing,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "damaged corner of packaging": {
+          "n_anomalous": 18,
+          "image_auroc": 0.9533333333333334
+        },
+        "damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.74
+        },
+        "damaged corner of packaging,different colour spot,other": {
+          "n_anomalous": 1,
+          "image_auroc": 0.94
+        },
+        "damaged corner of packaging,extra wax in candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.98
+        },
+        "damaged corner of packaging,foreign particals on candle": {
+          "n_anomalous": 2,
+          "image_auroc": 0.9949999999999999
+        },
+        "damaged corner of packaging,weird candle wick": {
+          "n_anomalous": 1,
+          "image_auroc": 0.95
+        },
+        "different colour spot": {
+          "n_anomalous": 15,
+          "image_auroc": 0.8960000000000001
+        },
+        "different colour spot,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.96
+        },
+        "different colour spot,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.98
+        },
+        "extra wax in candle": {
+          "n_anomalous": 9,
+          "image_auroc": 0.9944444444444445
+        },
+        "foreign particals on candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.97125
+        },
+        "foreign particals on candle,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "wax melded out of the candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9983333333333333
+        },
+        "weird candle wick": {
+          "n_anomalous": 9,
+          "image_auroc": 0.8644444444444445
+        },
+        "weird candle wick,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.6799999999999999
+        }
+      },
+      "n_images": 200,
+      "n_regions": 714
+    },
+    "shift": {
+      "image_auroc": 0.8702,
+      "image_ap": 0.8787009592152311,
+      "image_f1_max": 0.8058252427184467,
+      "pixel_auroc": 0.9756348599733773,
+      "aupro": 0.9242738053149069,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 657,
+          "aupro": 0.9253722042564987,
+          "pixel_auroc": 0.9576365070335335
+        },
+        "0.1-1%": {
+          "n_regions": 53,
+          "aupro": 0.9055765025007277,
+          "pixel_auroc": 0.9708341173252871
+        },
+        ">1%": {
+          "n_regions": 6,
+          "aupro": 0.96915862940249,
+          "pixel_auroc": 0.9910056238318833
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 37,
+          "image_auroc": 0.8575675675675676
+        },
+        "0.1-1%": {
+          "n_anomalous": 57,
+          "image_auroc": 0.8663157894736843
+        },
+        ">1%": {
+          "n_anomalous": 6,
+          "image_auroc": 0.985
+        }
+      },
+      "defect_type_auroc": {
+        "chunk of wax missing": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9033333333333333
+        },
+        "chunk of wax missing,damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.9
+        },
+        "chunk of wax missing,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.97
+        },
+        "chunk of wax missing,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "damaged corner of packaging": {
+          "n_anomalous": 18,
+          "image_auroc": 0.8638888888888889
+        },
+        "damaged corner of packaging,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.26
+        },
+        "damaged corner of packaging,different colour spot,other": {
+          "n_anomalous": 1,
+          "image_auroc": 0.9299999999999999
+        },
+        "damaged corner of packaging,extra wax in candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.97
+        },
+        "damaged corner of packaging,foreign particals on candle": {
+          "n_anomalous": 2,
+          "image_auroc": 0.9750000000000001
+        },
+        "damaged corner of packaging,weird candle wick": {
+          "n_anomalous": 1,
+          "image_auroc": 0.8
+        },
+        "different colour spot": {
+          "n_anomalous": 15,
+          "image_auroc": 0.7733333333333334
+        },
+        "different colour spot,foreign particals on candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.8
+        },
+        "different colour spot,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 0.95
+        },
+        "extra wax in candle": {
+          "n_anomalous": 9,
+          "image_auroc": 0.9733333333333334
+        },
+        "foreign particals on candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9941666666666666
+        },
+        "foreign particals on candle,wax melded out of the candle": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "wax melded out of the candle": {
+          "n_anomalous": 12,
+          "image_auroc": 0.9908333333333332
+        },
+        "weird candle wick": {
+          "n_anomalous": 9,
+          "image_auroc": 0.6333333333333333
+        },
+        "weird candle wick,different colour spot": {
+          "n_anomalous": 1,
+          "image_auroc": 0.21999999999999997
+        }
+      },
+      "n_images": 200,
+      "n_regions": 716
+    }
+  }
+}

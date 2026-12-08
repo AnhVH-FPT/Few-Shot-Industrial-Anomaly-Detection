@@ -1,0 +1,122 @@
+{
+  "schema_version": 1,
+  "method": "subspacead_vitb14",
+  "dataset": "mvtec_ad",
+  "category": "cable",
+  "k": 1,
+  "seed": 2026,
+  "config": {
+    "method": "SubspaceAD",
+    "backbone": "dinov2_vitb14",
+    "resolution": 448,
+    "blocks_0based": [
+      8,
+      7
+    ],
+    "layer_agg": "mean of raw hidden states",
+    "aug_count": 30,
+    "aug": "RandomRotation(0, 345)",
+    "no_aug_categories": [
+      "transistor"
+    ],
+    "pca_ev": 0.99,
+    "score": "squared reconstruction residual",
+    "image_score": "mean top 1% of 448x448 map",
+    "fp16": true,
+    "provenance": "re-implementation of official code (github.com/CLendering/SubspaceAD)",
+    "pca_k": 321
+  },
+  "config_hash": "5f98a4b9cf5aa28f",
+  "metrics": {
+    "image_auroc": 0.9031109445277361,
+    "image_ap": 0.9492616972717887,
+    "image_f1_max": 0.8914285714285715,
+    "pixel_auroc": 0.943383159636456,
+    "aupro": 0.8839898280914886,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 18,
+        "aupro": 0.9549565079332856,
+        "pixel_auroc": 0.9873667527229961
+      },
+      "0.1-1%": {
+        "n_regions": 36,
+        "aupro": 0.9291747920583645,
+        "pixel_auroc": 0.9697511007759745
+      },
+      ">1%": {
+        "n_regions": 97,
+        "aupro": 0.854051076133139,
+        "pixel_auroc": 0.9424394011982321
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 0,
+        "image_auroc": NaN
+      },
+      "0.1-1%": {
+        "n_anomalous": 7,
+        "image_auroc": 0.958128078817734
+      },
+      ">1%": {
+        "n_anomalous": 85,
+        "image_auroc": 0.8985801217038539
+      }
+    },
+    "defect_type_auroc": {
+      "bent_wire": {
+        "n_anomalous": 13,
+        "image_auroc": 1.0
+      },
+      "cable_swap": {
+        "n_anomalous": 12,
+        "image_auroc": 0.42385057471264365
+      },
+      "combined": {
+        "n_anomalous": 11,
+        "image_auroc": 0.9874608150470219
+      },
+      "cut_inner_insulation": {
+        "n_anomalous": 14,
+        "image_auroc": 0.9926108374384236
+      },
+      "cut_outer_insulation": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9051724137931034
+      },
+      "missing_cable": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9913793103448275
+      },
+      "missing_wire": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9500000000000001
+      },
+      "poke_insulation": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9793103448275862
+      }
+    },
+    "n_images": 150,
+    "n_regions": 151
+  },
+  "profile": {
+    "fit_seconds": 1.7112471999935224,
+    "score_seconds_per_image": 0.01680657666666472,
+    "test_feature_seconds_per_image": 0.04305686133331619,
+    "approx_latency_ms_per_image": 59.86343799998091,
+    "peak_vram_allocated_gb_fit_and_score": 0.2192516326904297,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T11:10:59Z"
+}

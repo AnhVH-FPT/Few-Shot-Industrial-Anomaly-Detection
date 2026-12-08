@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "method": "anomalydino_vits14_agnostic",
+  "dataset": "visa",
+  "category": "pcb2",
+  "k": 4,
+  "seed": 123,
+  "config": {
+    "method": "AnomalyDINO",
+    "backbone": "dinov2_vits14",
+    "resolution": 448,
+    "mode": "agnostic",
+    "rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "masking_test_images": {
+      "candle": true,
+      "capsules": true,
+      "cashew": true,
+      "chewinggum": true,
+      "fryum": true,
+      "macaroni1": true,
+      "macaroni2": true,
+      "pcb1": true,
+      "pcb2": true,
+      "pcb3": true,
+      "pcb4": true,
+      "pipe_fryum": true
+    },
+    "knn": "1-NN cosine",
+    "image_score": "mean top 1%",
+    "fp16": true,
+    "provenance": "re-implementation of official code (github.com/dammsi/AnomalyDINO)"
+  },
+  "config_hash": "7278e3d7afff1077",
+  "metrics": {
+    "image_auroc": 0.830078125,
+    "image_ap": 0.9206336511738716,
+    "image_f1_max": 0.8571428571428571,
+    "pixel_auroc": 0.8670211786903024,
+    "aupro": 0.6860071656393265,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 2,
+        "aupro": 0.8047762593503222,
+        "pixel_auroc": 0.948805424875773
+      },
+      "0.1-1%": {
+        "n_regions": 4,
+        "aupro": 0.9450047489873139,
+        "pixel_auroc": 0.9840555183568656
+      },
+      ">1%": {
+        "n_regions": 26,
+        "aupro": 0.637025299454175,
+        "pixel_auroc": 0.8653479839422202
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 2,
+        "image_auroc": 0.875
+      },
+      "0.1-1%": {
+        "n_anomalous": 4,
+        "image_auroc": 0.9375
+      },
+      ">1%": {
+        "n_anomalous": 26,
+        "image_auroc": 0.8100961538461539
+      }
+    },
+    "defect_type_auroc": {
+      "geo_displacement": {
+        "n_anomalous": 6,
+        "image_auroc": 0.4375
+      },
+      "geo_part_pose": {
+        "n_anomalous": 5,
+        "image_auroc": 0.9125
+      },
+      "geo_rotation": {
+        "n_anomalous": 5,
+        "image_auroc": 0.775
+      },
+      "nongeo_blob": {
+        "n_anomalous": 8,
+        "image_auroc": 0.9375
+      },
+      "nongeo_cutpaste": {
+        "n_anomalous": 8,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 48,
+    "n_regions": 32
+  },
+  "profile": {
+    "fit_seconds": 1.4048631000041496,
+    "score_seconds_per_image": 0.0023101583331784545,
+    "test_feature_seconds_per_image": 0.0,
+    "approx_latency_ms_per_image": 2.3101583331784545,
+    "peak_vram_allocated_gb_fit_and_score": 0.21458768844604492,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T11:51:44Z"
+}

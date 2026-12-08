@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "method": "patchcore_wrn50",
+  "dataset": "mvtec_ad",
+  "category": "hazelnut",
+  "k": 4,
+  "seed": 456,
+  "config": {
+    "method": "PatchCore",
+    "backbone": "wide_resnet50_2 (IMAGENET1K_V1)",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "image_size": 224,
+    "resize": "224x224, no center crop",
+    "patchsize": 3,
+    "embed_dim": 1024,
+    "coreset_ratio": 1.0,
+    "knn": "1-NN squared L2",
+    "image_score": "max patch score",
+    "fp16": false,
+    "provenance": "re-implementation of official code (github.com/amazon-science/patchcore-inspection)"
+  },
+  "config_hash": "ba2cfe61a770e7b4",
+  "metrics": {
+    "image_auroc": 0.8828125,
+    "image_ap": 0.9401483780667186,
+    "image_f1_max": 0.888888888888889,
+    "pixel_auroc": 0.9048906232441205,
+    "aupro": 0.766899520503403,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 1,
+        "aupro": 0.9212752320001832,
+        "pixel_auroc": 0.976382569600055
+      },
+      "0.1-1%": {
+        "n_regions": 6,
+        "aupro": 0.8702907356230596,
+        "pixel_auroc": 0.9769133484746527
+      },
+      ">1%": {
+        "n_regions": 25,
+        "aupro": 0.7359106004148143,
+        "pixel_auroc": 0.9032587867299156
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 1,
+        "image_auroc": 0.5625
+      },
+      "0.1-1%": {
+        "n_anomalous": 6,
+        "image_auroc": 0.9166666666666666
+      },
+      ">1%": {
+        "n_anomalous": 25,
+        "image_auroc": 0.8875
+      }
+    },
+    "defect_type_auroc": {
+      "geo_displacement": {
+        "n_anomalous": 8,
+        "image_auroc": 0.7734375
+      },
+      "geo_rotation": {
+        "n_anomalous": 8,
+        "image_auroc": 0.9140625
+      },
+      "nongeo_blob": {
+        "n_anomalous": 8,
+        "image_auroc": 0.8828125
+      },
+      "nongeo_cutpaste": {
+        "n_anomalous": 8,
+        "image_auroc": 0.9609375
+      }
+    },
+    "n_images": 48,
+    "n_regions": 32
+  },
+  "profile": {
+    "fit_seconds": 0.15242600000055972,
+    "score_seconds_per_image": 0.004949104166674563,
+    "test_feature_seconds_per_image": 0.0,
+    "approx_latency_ms_per_image": 4.949104166674563,
+    "peak_vram_allocated_gb_fit_and_score": 0.36962366104125977,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T06:36:06Z"
+}

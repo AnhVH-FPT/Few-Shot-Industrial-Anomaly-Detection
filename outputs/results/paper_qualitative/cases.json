@@ -1,0 +1,257 @@
+{
+  "rule": "Final-evaluation entry point for the photo figure of the paper. VisA only, because its license (CC BY 4.0) permits reproduction.\n\nSelection is automatic and was fixed before any image was looked at:\n  products  first category in alphabetical order of each of the three VisA groups (multiple instances, complex structure, single instance);\n  setting   AnomalyDINO ViT-B/14, K = 4, seed 42 (the first seed), threshold of the t limit at the 10% nominal level;\n  images    from the stored scores of the threshold study: the normal and the defective test image with the median score, the normal image\n            with the highest score and the defective image with the lowest score.\nThe patch-score map of each selected image is computed again; its image score must equal the stored one.\nOutput: outputs/results/paper_qualitative/{cases.json, *.jpg, *.npy}\n",
+  "detector": "anomalydino_vitb14_agnostic",
+  "dataset": "visa",
+  "k": 4,
+  "seed": 42,
+  "alpha": 0.1,
+  "rule_name": "support_t",
+  "cases": [
+    {
+      "category": "candle",
+      "group": "multiple_instances",
+      "threshold": 0.3831786625545183,
+      "reference_scores": [
+        0.1742276278409091,
+        0.3288352272727273,
+        0.2780095880681818,
+        0.16490589488636365
+      ],
+      "n_false_alarms": 0,
+      "n_normal": 100,
+      "n_detected": 26,
+      "n_anomalous": 100,
+      "supports": [
+        "outputs/results/paper_qualitative/candle_support0.jpg",
+        "outputs/results/paper_qualitative/candle_support1.jpg",
+        "outputs/results/paper_qualitative/candle_support2.jpg",
+        "outputs/results/paper_qualitative/candle_support3.jpg"
+      ],
+      "images": [
+        {
+          "case": "typical_normal",
+          "path": "data/raw/visa/candle/Data/Images/Normal/0648.JPG",
+          "score": 0.19659978693181818,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/candle_typical_normal.jpg",
+          "map": "outputs/results/paper_qualitative/candle_typical_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/candle_typical_normal_mask.npy",
+          "mask_shape": [
+            480,
+            528
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "typical_defect",
+          "path": "data/raw/visa/candle/Data/Images/Anomaly/091.JPG",
+          "score": 0.31751598011363635,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/candle_typical_defect.jpg",
+          "map": "outputs/results/paper_qualitative/candle_typical_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/candle_typical_defect_mask.npy",
+          "mask_shape": [
+            480,
+            528
+          ],
+          "defect_type": "wax melded out of the candle"
+        },
+        {
+          "case": "highest_normal",
+          "path": "data/raw/visa/candle/Data/Images/Normal/0617.JPG",
+          "score": 0.3102805397727273,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/candle_highest_normal.jpg",
+          "map": "outputs/results/paper_qualitative/candle_highest_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/candle_highest_normal_mask.npy",
+          "mask_shape": [
+            480,
+            528
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "lowest_defect",
+          "path": "data/raw/visa/candle/Data/Images/Anomaly/033.JPG",
+          "score": 0.19691051136363635,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/candle_lowest_defect.jpg",
+          "map": "outputs/results/paper_qualitative/candle_lowest_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/candle_lowest_defect_mask.npy",
+          "mask_shape": [
+            480,
+            528
+          ],
+          "defect_type": "weird candle wick"
+        }
+      ]
+    },
+    {
+      "category": "pcb1",
+      "group": "complex_structure",
+      "threshold": 0.21447846575349758,
+      "reference_scores": [
+        0.20350060096153846,
+        0.20643028846153846,
+        0.18768780048076922,
+        0.1886268028846154
+      ],
+      "n_false_alarms": 10,
+      "n_normal": 100,
+      "n_detected": 77,
+      "n_anomalous": 100,
+      "supports": [
+        "outputs/results/paper_qualitative/pcb1_support0.jpg",
+        "outputs/results/paper_qualitative/pcb1_support1.jpg",
+        "outputs/results/paper_qualitative/pcb1_support2.jpg",
+        "outputs/results/paper_qualitative/pcb1_support3.jpg"
+      ],
+      "images": [
+        {
+          "case": "typical_normal",
+          "path": "data/raw/visa/pcb1/Data/Images/Normal/0779.JPG",
+          "score": 0.17330228365384615,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/pcb1_typical_normal.jpg",
+          "map": "outputs/results/paper_qualitative/pcb1_typical_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/pcb1_typical_normal_mask.npy",
+          "mask_shape": [
+            480,
+            630
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "typical_defect",
+          "path": "data/raw/visa/pcb1/Data/Images/Anomaly/066.JPG",
+          "score": 0.24338942307692307,
+          "alarm": true,
+          "jpg": "outputs/results/paper_qualitative/pcb1_typical_defect.jpg",
+          "map": "outputs/results/paper_qualitative/pcb1_typical_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/pcb1_typical_defect_mask.npy",
+          "mask_shape": [
+            480,
+            630
+          ],
+          "defect_type": "melt"
+        },
+        {
+          "case": "highest_normal",
+          "path": "data/raw/visa/pcb1/Data/Images/Normal/0552.JPG",
+          "score": 0.2761042668269231,
+          "alarm": true,
+          "jpg": "outputs/results/paper_qualitative/pcb1_highest_normal.jpg",
+          "map": "outputs/results/paper_qualitative/pcb1_highest_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/pcb1_highest_normal_mask.npy",
+          "mask_shape": [
+            480,
+            630
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "lowest_defect",
+          "path": "data/raw/visa/pcb1/Data/Images/Anomaly/011.JPG",
+          "score": 0.16346153846153846,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/pcb1_lowest_defect.jpg",
+          "map": "outputs/results/paper_qualitative/pcb1_lowest_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/pcb1_lowest_defect_mask.npy",
+          "mask_shape": [
+            480,
+            630
+          ],
+          "defect_type": "bent"
+        }
+      ]
+    },
+    {
+      "category": "cashew",
+      "group": "single_instance",
+      "threshold": 0.23748903979842573,
+      "reference_scores": [
+        0.159619140625,
+        0.189111328125,
+        0.22314453125,
+        0.16337890625
+      ],
+      "n_false_alarms": 20,
+      "n_normal": 50,
+      "n_detected": 77,
+      "n_anomalous": 100,
+      "supports": [
+        "outputs/results/paper_qualitative/cashew_support0.jpg",
+        "outputs/results/paper_qualitative/cashew_support1.jpg",
+        "outputs/results/paper_qualitative/cashew_support2.jpg",
+        "outputs/results/paper_qualitative/cashew_support3.jpg"
+      ],
+      "images": [
+        {
+          "case": "typical_normal",
+          "path": "data/raw/visa/cashew/Data/Images/Normal/284.JPG",
+          "score": 0.196875,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/cashew_typical_normal.jpg",
+          "map": "outputs/results/paper_qualitative/cashew_typical_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/cashew_typical_normal_mask.npy",
+          "mask_shape": [
+            480,
+            520
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "typical_defect",
+          "path": "data/raw/visa/cashew/Data/Images/Anomaly/002.JPG",
+          "score": 0.278564453125,
+          "alarm": true,
+          "jpg": "outputs/results/paper_qualitative/cashew_typical_defect.jpg",
+          "map": "outputs/results/paper_qualitative/cashew_typical_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/cashew_typical_defect_mask.npy",
+          "mask_shape": [
+            480,
+            520
+          ],
+          "defect_type": "burnt,corner or edge breakage"
+        },
+        {
+          "case": "highest_normal",
+          "path": "data/raw/visa/cashew/Data/Images/Normal/309.JPG",
+          "score": 0.551318359375,
+          "alarm": true,
+          "jpg": "outputs/results/paper_qualitative/cashew_highest_normal.jpg",
+          "map": "outputs/results/paper_qualitative/cashew_highest_normal_map.npy",
+          "mask": "outputs/results/paper_qualitative/cashew_highest_normal_mask.npy",
+          "mask_shape": [
+            480,
+            520
+          ],
+          "defect_type": "good"
+        },
+        {
+          "case": "lowest_defect",
+          "path": "data/raw/visa/cashew/Data/Images/Anomaly/067.JPG",
+          "score": 0.15478515625,
+          "alarm": false,
+          "jpg": "outputs/results/paper_qualitative/cashew_lowest_defect.jpg",
+          "map": "outputs/results/paper_qualitative/cashew_lowest_defect_map.npy",
+          "mask": "outputs/results/paper_qualitative/cashew_lowest_defect_mask.npy",
+          "mask_shape": [
+            480,
+            520
+          ],
+          "defect_type": "small holes"
+        }
+      ]
+    }
+  ],
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  }
+}

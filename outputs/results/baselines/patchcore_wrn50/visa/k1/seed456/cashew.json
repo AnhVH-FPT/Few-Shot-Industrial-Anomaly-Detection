@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "method": "patchcore_wrn50",
+  "dataset": "visa",
+  "category": "cashew",
+  "k": 1,
+  "seed": 456,
+  "config": {
+    "method": "PatchCore",
+    "backbone": "wide_resnet50_2 (IMAGENET1K_V1)",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "image_size": 224,
+    "resize": "224x224, no center crop",
+    "patchsize": 3,
+    "embed_dim": 1024,
+    "coreset_ratio": 1.0,
+    "knn": "1-NN squared L2",
+    "image_score": "max patch score",
+    "fp16": false,
+    "provenance": "re-implementation of official code (github.com/amazon-science/patchcore-inspection)"
+  },
+  "config_hash": "ba2cfe61a770e7b4",
+  "metrics": {
+    "image_auroc": 0.953,
+    "image_ap": 0.9781160390551132,
+    "image_f1_max": 0.9207920792079208,
+    "pixel_auroc": 0.9851412686488518,
+    "aupro": 0.9328216833224087,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 88,
+        "aupro": 0.9243739478035738,
+        "pixel_auroc": 0.9762023483254035
+      },
+      "0.1-1%": {
+        "n_regions": 58,
+        "aupro": 0.9435547933019025,
+        "pixel_auroc": 0.9867099545694464
+      },
+      ">1%": {
+        "n_regions": 6,
+        "aupro": 0.9529684077968811,
+        "pixel_auroc": 0.9851269837040957
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 38,
+        "image_auroc": 0.9357894736842105
+      },
+      "0.1-1%": {
+        "n_anomalous": 56,
+        "image_auroc": 0.959642857142857
+      },
+      ">1%": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      }
+    },
+    "defect_type_auroc": {
+      "burnt": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9279999999999999
+      },
+      "burnt,corner or edge breakage": {
+        "n_anomalous": 2,
+        "image_auroc": 0.99
+      },
+      "burnt,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.92
+      },
+      "burnt,same colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "corner or edge breakage": {
+        "n_anomalous": 14,
+        "image_auroc": 0.9814285714285714
+      },
+      "corner or edge breakage,small scratches": {
+        "n_anomalous": 1,
+        "image_auroc": 0.8200000000000001
+      },
+      "different colour spot": {
+        "n_anomalous": 9,
+        "image_auroc": 1.0
+      },
+      "different colour spot,same colour spot": {
+        "n_anomalous": 2,
+        "image_auroc": 0.99
+      },
+      "different colour spot,small holes": {
+        "n_anomalous": 1,
+        "image_auroc": 0.84
+      },
+      "middle breakage": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      },
+      "middle breakage,same colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "middle breakage,small holes": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "same colour spot": {
+        "n_anomalous": 10,
+        "image_auroc": 0.79
+      },
+      "small holes": {
+        "n_anomalous": 20,
+        "image_auroc": 0.997
+      },
+      "small scratches": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9266666666666666
+      },
+      "stuck together": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 150,
+    "n_regions": 152
+  },
+  "profile": {
+    "fit_seconds": 0.0376031999985571,
+    "score_seconds_per_image": 0.002486573333347527,
+    "test_feature_seconds_per_image": 0.03473437666665025,
+    "approx_latency_ms_per_image": 37.220949999997785,
+    "peak_vram_allocated_gb_fit_and_score": 0.35967493057250977,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T11:58:05Z"
+}

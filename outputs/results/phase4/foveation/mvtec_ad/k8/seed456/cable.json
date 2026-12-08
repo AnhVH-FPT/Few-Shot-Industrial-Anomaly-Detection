@@ -1,0 +1,514 @@
+{
+  "dataset": "mvtec_ad",
+  "category": "cable",
+  "k": 8,
+  "seed": 456,
+  "system": {
+    "system": "foveated anomalydino_vitb14_agnostic (plan v5, Section 11.4)",
+    "coarse_resolution": 448,
+    "fine_short_side": 896,
+    "tile_px": 224,
+    "budgets": [
+      0,
+      2,
+      4,
+      8,
+      16
+    ],
+    "rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "normalization": "median/IQR of leave-one-support-out (K>=2) or 2x2 spatial-block (K=1) patch scores per scale",
+    "fusion": "max inside refined tiles",
+    "control": "single 672-px pass of the primary system"
+  },
+  "normalizers": {
+    "coarse": [
+      0.0966796875,
+      0.0546875
+    ],
+    "fine": [
+      0.1923828125,
+      0.08154296875
+    ],
+    "image": [
+      0.2663818359375,
+      0.024011230468749978
+    ],
+    "n_reference_units": 8
+  },
+  "fit_seconds": 20.57011390000025,
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-06T08:14:09Z",
+  "foveated": {
+    "0": {
+      "image_auroc": 0.9270989505247377,
+      "image_ap": 0.9639049310894809,
+      "image_f1_max": 0.9069767441860466,
+      "pixel_auroc": 0.9218331159948605,
+      "aupro": 0.8634748729153401,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 18,
+          "aupro": 0.9805346260419211,
+          "pixel_auroc": 0.9932192082868898
+        },
+        "0.1-1%": {
+          "n_regions": 36,
+          "aupro": 0.9474244178773966,
+          "pixel_auroc": 0.9734890697147047
+        },
+        ">1%": {
+          "n_regions": 97,
+          "aupro": 0.8105959123492315,
+          "pixel_auroc": 0.9200217883839875
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 0,
+          "image_auroc": NaN
+        },
+        "0.1-1%": {
+          "n_anomalous": 7,
+          "image_auroc": 1.0
+        },
+        ">1%": {
+          "n_anomalous": 85,
+          "image_auroc": 0.9210953346855983
+        }
+      },
+      "defect_type_auroc": {
+        "bent_wire": {
+          "n_anomalous": 13,
+          "image_auroc": 0.9986737400530503
+        },
+        "cable_swap": {
+          "n_anomalous": 12,
+          "image_auroc": 0.569683908045977
+        },
+        "combined": {
+          "n_anomalous": 11,
+          "image_auroc": 0.9858934169278997
+        },
+        "cut_inner_insulation": {
+          "n_anomalous": 14,
+          "image_auroc": 0.9987684729064039
+        },
+        "cut_outer_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        },
+        "missing_cable": {
+          "n_anomalous": 12,
+          "image_auroc": 1.0
+        },
+        "missing_wire": {
+          "n_anomalous": 10,
+          "image_auroc": 0.8646551724137931
+        },
+        "poke_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 151,
+      "mean_tiles_refined": 0.0,
+      "mean_tiles_available": 16.0
+    },
+    "2": {
+      "image_auroc": 0.9270989505247377,
+      "image_ap": 0.9639049310894809,
+      "image_f1_max": 0.9069767441860466,
+      "pixel_auroc": 0.9268023189922537,
+      "aupro": 0.870738111858268,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 18,
+          "aupro": 0.9826284721895633,
+          "pixel_auroc": 0.9940920997849954
+        },
+        "0.1-1%": {
+          "n_regions": 36,
+          "aupro": 0.9495820038570929,
+          "pixel_auroc": 0.9746357897582496
+        },
+        ">1%": {
+          "n_regions": 97,
+          "aupro": 0.8207133015704225,
+          "pixel_auroc": 0.925122015016427
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 0,
+          "image_auroc": NaN
+        },
+        "0.1-1%": {
+          "n_anomalous": 7,
+          "image_auroc": 1.0
+        },
+        ">1%": {
+          "n_anomalous": 85,
+          "image_auroc": 0.9210953346855983
+        }
+      },
+      "defect_type_auroc": {
+        "bent_wire": {
+          "n_anomalous": 13,
+          "image_auroc": 0.9986737400530503
+        },
+        "cable_swap": {
+          "n_anomalous": 12,
+          "image_auroc": 0.569683908045977
+        },
+        "combined": {
+          "n_anomalous": 11,
+          "image_auroc": 0.9858934169278997
+        },
+        "cut_inner_insulation": {
+          "n_anomalous": 14,
+          "image_auroc": 0.9987684729064039
+        },
+        "cut_outer_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        },
+        "missing_cable": {
+          "n_anomalous": 12,
+          "image_auroc": 1.0
+        },
+        "missing_wire": {
+          "n_anomalous": 10,
+          "image_auroc": 0.8646551724137931
+        },
+        "poke_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 151,
+      "mean_tiles_refined": 2.0,
+      "mean_tiles_available": 16.0
+    },
+    "4": {
+      "image_auroc": 0.9270989505247377,
+      "image_ap": 0.9639049310894809,
+      "image_f1_max": 0.9069767441860466,
+      "pixel_auroc": 0.9262323797808505,
+      "aupro": 0.8704452123621123,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 18,
+          "aupro": 0.9822237799176691,
+          "pixel_auroc": 0.9939277428130292
+        },
+        "0.1-1%": {
+          "n_regions": 36,
+          "aupro": 0.9522475841524136,
+          "pixel_auroc": 0.9760065998707593
+        },
+        ">1%": {
+          "n_regions": 97,
+          "aupro": 0.8193431546255052,
+          "pixel_auroc": 0.9244898045639972
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 0,
+          "image_auroc": NaN
+        },
+        "0.1-1%": {
+          "n_anomalous": 7,
+          "image_auroc": 1.0
+        },
+        ">1%": {
+          "n_anomalous": 85,
+          "image_auroc": 0.9210953346855983
+        }
+      },
+      "defect_type_auroc": {
+        "bent_wire": {
+          "n_anomalous": 13,
+          "image_auroc": 0.9986737400530503
+        },
+        "cable_swap": {
+          "n_anomalous": 12,
+          "image_auroc": 0.569683908045977
+        },
+        "combined": {
+          "n_anomalous": 11,
+          "image_auroc": 0.9858934169278997
+        },
+        "cut_inner_insulation": {
+          "n_anomalous": 14,
+          "image_auroc": 0.9987684729064039
+        },
+        "cut_outer_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        },
+        "missing_cable": {
+          "n_anomalous": 12,
+          "image_auroc": 1.0
+        },
+        "missing_wire": {
+          "n_anomalous": 10,
+          "image_auroc": 0.8646551724137931
+        },
+        "poke_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 151,
+      "mean_tiles_refined": 4.0,
+      "mean_tiles_available": 16.0
+    },
+    "8": {
+      "image_auroc": 0.9270989505247377,
+      "image_ap": 0.9639049310894809,
+      "image_f1_max": 0.9069767441860466,
+      "pixel_auroc": 0.9244423442163017,
+      "aupro": 0.8685508521742806,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 18,
+          "aupro": 0.9818618798390971,
+          "pixel_auroc": 0.9937705836525028
+        },
+        "0.1-1%": {
+          "n_regions": 36,
+          "aupro": 0.9538254392734951,
+          "pixel_auroc": 0.9786884147929852
+        },
+        ">1%": {
+          "n_regions": 97,
+          "aupro": 0.8158757631687299,
+          "pixel_auroc": 0.9225545107804501
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 0,
+          "image_auroc": NaN
+        },
+        "0.1-1%": {
+          "n_anomalous": 7,
+          "image_auroc": 1.0
+        },
+        ">1%": {
+          "n_anomalous": 85,
+          "image_auroc": 0.9210953346855983
+        }
+      },
+      "defect_type_auroc": {
+        "bent_wire": {
+          "n_anomalous": 13,
+          "image_auroc": 0.9986737400530503
+        },
+        "cable_swap": {
+          "n_anomalous": 12,
+          "image_auroc": 0.569683908045977
+        },
+        "combined": {
+          "n_anomalous": 11,
+          "image_auroc": 0.9858934169278997
+        },
+        "cut_inner_insulation": {
+          "n_anomalous": 14,
+          "image_auroc": 0.9987684729064039
+        },
+        "cut_outer_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        },
+        "missing_cable": {
+          "n_anomalous": 12,
+          "image_auroc": 1.0
+        },
+        "missing_wire": {
+          "n_anomalous": 10,
+          "image_auroc": 0.8646551724137931
+        },
+        "poke_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 151,
+      "mean_tiles_refined": 8.0,
+      "mean_tiles_available": 16.0
+    },
+    "16": {
+      "image_auroc": 0.9270989505247377,
+      "image_ap": 0.9639049310894809,
+      "image_f1_max": 0.9069767441860466,
+      "pixel_auroc": 0.91634106436144,
+      "aupro": 0.8633341997584859,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 18,
+          "aupro": 0.9816152515707651,
+          "pixel_auroc": 0.9936573923449006
+        },
+        "0.1-1%": {
+          "n_regions": 36,
+          "aupro": 0.9555812691445,
+          "pixel_auroc": 0.977750892960395
+        },
+        ">1%": {
+          "n_regions": 97,
+          "aupro": 0.8071491128459343,
+          "pixel_auroc": 0.9142068878385963
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 0,
+          "image_auroc": NaN
+        },
+        "0.1-1%": {
+          "n_anomalous": 7,
+          "image_auroc": 1.0
+        },
+        ">1%": {
+          "n_anomalous": 85,
+          "image_auroc": 0.9210953346855983
+        }
+      },
+      "defect_type_auroc": {
+        "bent_wire": {
+          "n_anomalous": 13,
+          "image_auroc": 0.9986737400530503
+        },
+        "cable_swap": {
+          "n_anomalous": 12,
+          "image_auroc": 0.569683908045977
+        },
+        "combined": {
+          "n_anomalous": 11,
+          "image_auroc": 0.9858934169278997
+        },
+        "cut_inner_insulation": {
+          "n_anomalous": 14,
+          "image_auroc": 0.9987684729064039
+        },
+        "cut_outer_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        },
+        "missing_cable": {
+          "n_anomalous": 12,
+          "image_auroc": 1.0
+        },
+        "missing_wire": {
+          "n_anomalous": 10,
+          "image_auroc": 0.8646551724137931
+        },
+        "poke_insulation": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 151,
+      "mean_tiles_refined": 16.0,
+      "mean_tiles_available": 16.0
+    }
+  },
+  "single_672": {
+    "image_auroc": 0.9411544227886057,
+    "image_ap": 0.9713942127490054,
+    "image_f1_max": 0.9186046511627908,
+    "pixel_auroc": 0.9347219553087317,
+    "aupro": 0.8766554526516351,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 18,
+        "aupro": 0.9839111966662539,
+        "pixel_auroc": 0.9945972990662497
+      },
+      "0.1-1%": {
+        "n_regions": 36,
+        "aupro": 0.9516124451523111,
+        "pixel_auroc": 0.9765309562897964
+      },
+      ">1%": {
+        "n_regions": 97,
+        "aupro": 0.8289332348960942,
+        "pixel_auroc": 0.9332505867710462
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 0,
+        "image_auroc": NaN
+      },
+      "0.1-1%": {
+        "n_anomalous": 7,
+        "image_auroc": 1.0
+      },
+      ">1%": {
+        "n_anomalous": 85,
+        "image_auroc": 0.9363083164300201
+      }
+    },
+    "defect_type_auroc": {
+      "bent_wire": {
+        "n_anomalous": 13,
+        "image_auroc": 1.0
+      },
+      "cable_swap": {
+        "n_anomalous": 12,
+        "image_auroc": 0.610632183908046
+      },
+      "combined": {
+        "n_anomalous": 11,
+        "image_auroc": 0.9984326018808777
+      },
+      "cut_inner_insulation": {
+        "n_anomalous": 14,
+        "image_auroc": 1.0
+      },
+      "cut_outer_insulation": {
+        "n_anomalous": 10,
+        "image_auroc": 1.0
+      },
+      "missing_cable": {
+        "n_anomalous": 12,
+        "image_auroc": 1.0
+      },
+      "missing_wire": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9275862068965517
+      },
+      "poke_insulation": {
+        "n_anomalous": 10,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 150,
+    "n_regions": 151
+  }
+}

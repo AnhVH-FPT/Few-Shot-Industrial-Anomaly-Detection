@@ -1,0 +1,13 @@
+# Fixed few-shot protocol shared by ALL baselines and proposed methods.
+shots: [1, 2, 4, 8]
+seeds: [42, 123, 456, 789, 2026]
+nested_supports: true          # K=1 subset of K=2 subset of K=4 subset of K=8 within a seed
+support_source: train_normal   # supports are drawn only from the official training normals
+val_normal_size: 16            # disjoint per-seed validation pool of normal training images (never test data)
+# Allowed model-selection signals (declare one per experiment in its run config):
+#   - val_normal: score distribution of held-out normals (false-positive control)
+#   - val_synthetic: synthetic anomalies (e.g., CutPaste-style) pasted on val_normal images
+#   - cross_dataset: select on MVTec AD train/val, report on VisA test (and vice versa)
+test_split_locked: true
+metrics: [image_auroc, pixel_auroc, aupro, image_ap, image_f1_max]
+aupro_fpr_limit: 0.3

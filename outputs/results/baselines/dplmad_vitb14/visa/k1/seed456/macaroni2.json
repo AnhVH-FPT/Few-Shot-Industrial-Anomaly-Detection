@@ -1,0 +1,154 @@
+{
+  "schema_version": 1,
+  "method": "dplmad_vitb14",
+  "dataset": "visa",
+  "category": "macaroni2",
+  "k": 1,
+  "seed": 456,
+  "config": {
+    "method": "DPLM-AD",
+    "backbone": "dinov2_vitb14",
+    "resolution": 448,
+    "blocks_0based": [
+      6,
+      7,
+      8,
+      9
+    ],
+    "positional_rank_s": 32,
+    "M": 12,
+    "tau": 0.95,
+    "r_max": 192,
+    "oas_clip": [
+      0.01,
+      0.95
+    ],
+    "diffusion": {
+      "w_g": 5,
+      "tau_g": 0.1,
+      "eta": 0.5,
+      "T": 3
+    },
+    "aug_count": 30,
+    "no_aug_categories": [
+      "transistor"
+    ],
+    "image_score": "mean top 1% of map",
+    "fp16": true,
+    "provenance": "re-implementation from the paper (arXiv 2611.35541); no public code found",
+    "n_clusters": 12
+  },
+  "config_hash": "da6eb60e0a72317f",
+  "metrics": {
+    "image_auroc": 0.7776,
+    "image_ap": 0.777547140035232,
+    "image_f1_max": 0.7363184079601991,
+    "pixel_auroc": 0.9932921141887258,
+    "aupro": 0.9692162209794899,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 364,
+        "aupro": 0.9695390895797729,
+        "pixel_auroc": 0.9955502008797489
+      },
+      "0.1-1%": {
+        "n_regions": 14,
+        "aupro": 0.9608216373721356,
+        "pixel_auroc": 0.988497051032282
+      },
+      ">1%": {
+        "n_regions": 0,
+        "aupro": NaN,
+        "pixel_auroc": NaN
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 84,
+        "image_auroc": 0.8070238095238095
+      },
+      "0.1-1%": {
+        "n_anomalous": 16,
+        "image_auroc": 0.6231249999999999
+      },
+      ">1%": {
+        "n_anomalous": 0,
+        "image_auroc": NaN
+      }
+    },
+    "defect_type_auroc": {
+      "breakage down the middle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.99
+      },
+      "breakage down the middle,color spot similar to the object,different color spot,small chip around edge": {
+        "n_anomalous": 1,
+        "image_auroc": 0.91
+      },
+      "breakage down the middle,color spot similar to the object,different color spot,small chip around edge,small cracks": {
+        "n_anomalous": 1,
+        "image_auroc": 0.73
+      },
+      "breakage down the middle,color spot similar to the object,different color spot,small chip around edge,small cracks,small scratches": {
+        "n_anomalous": 2,
+        "image_auroc": 0.855
+      },
+      "breakage down the middle,color spot similar to the object,different color spot,small chip around edge,small cracks,small scratches,other": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "breakage down the middle,small scratches": {
+        "n_anomalous": 9,
+        "image_auroc": 0.9255555555555556
+      },
+      "color spot similar to the object": {
+        "n_anomalous": 23,
+        "image_auroc": 0.861304347826087
+      },
+      "different color spot": {
+        "n_anomalous": 12,
+        "image_auroc": 0.7841666666666667
+      },
+      "small chip around edge": {
+        "n_anomalous": 19,
+        "image_auroc": 0.4515789473684211
+      },
+      "small chip around edge,small scratches": {
+        "n_anomalous": 6,
+        "image_auroc": 0.7483333333333333
+      },
+      "small cracks": {
+        "n_anomalous": 7,
+        "image_auroc": 0.7342857142857142
+      },
+      "small cracks,small scratches": {
+        "n_anomalous": 2,
+        "image_auroc": 0.93
+      },
+      "small scratches": {
+        "n_anomalous": 16,
+        "image_auroc": 0.925
+      }
+    },
+    "n_images": 200,
+    "n_regions": 378
+  },
+  "profile": {
+    "fit_seconds": 1.7736402000009548,
+    "score_seconds_per_image": 0.022136468500029878,
+    "test_feature_seconds_per_image": 0.03558704849994683,
+    "approx_latency_ms_per_image": 57.72351699997671,
+    "peak_vram_allocated_gb_fit_and_score": 0.6341991424560547,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-06T04:15:25Z"
+}

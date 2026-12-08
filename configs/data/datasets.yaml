@@ -1,0 +1,80 @@
+# Dataset registry. Sources are the only sanctioned download locations.
+mvtec_ad:
+  source_url: https://www.mvtec.com/research-teaching/datasets/mvtec-ad
+  archive: mvtec_anomaly_detection.tar.xz
+  license: CC BY-NC-SA 4.0 (see data/raw/mvtec_ad/license.txt)
+  categories:
+    texture: [carpet, grid, leather, tile, wood]
+    object: [bottle, cable, capsule, hazelnut, metal_nut, pill, screw, toothbrush, transistor, zipper]
+  # Reference counts (train normal / test normal / test anomalous) as published by Bergmann et al.;
+  # the audit compares observed files against these and flags any mismatch.
+  reference_counts:
+    bottle: [209, 20, 63]
+    cable: [224, 58, 92]
+    capsule: [219, 23, 109]
+    carpet: [280, 28, 89]
+    grid: [264, 21, 57]
+    hazelnut: [391, 40, 70]
+    leather: [245, 32, 92]
+    metal_nut: [220, 22, 93]
+    pill: [267, 26, 141]
+    screw: [320, 41, 119]
+    tile: [230, 33, 84]
+    toothbrush: [60, 12, 30]
+    transistor: [213, 60, 40]
+    wood: [247, 19, 60]
+    zipper: [240, 32, 119]
+
+visa:
+  source_url: https://github.com/amazon-science/spot-diff#data-download
+  archive: VisA_20220922.tar
+  license: CC BY 4.0 (see data/raw/visa/LICENSE-DATASET)
+  official_split: split_csv/1cls.csv     # one-class protocol used by WinCLIP, AnomalyDINO and most few-shot works
+  categories:
+    # Grouping verified against the official spot-diff README (fetched 2026-11-30).
+    multiple_instances: [capsules, candle, macaroni1, macaroni2]
+    complex_structure: [pcb1, pcb2, pcb3, pcb4]
+    single_instance: [cashew, chewinggum, fryum, pipe_fryum]
+  reference_totals: {normal: 9621, anomalous: 1200}
+  # Per-category [normal images, anomalous images, #anomaly types] from the official README table.
+  reference_counts:
+    pcb1: [1004, 100, 4]
+    pcb2: [1001, 100, 4]
+    pcb3: [1006, 100, 4]
+    pcb4: [1005, 100, 7]
+    capsules: [602, 100, 5]
+    candle: [1000, 100, 8]
+    macaroni1: [1000, 100, 7]
+    macaroni2: [1000, 100, 7]
+    cashew: [500, 100, 9]
+    chewinggum: [503, 100, 6]
+    fryum: [500, 100, 8]
+    pipe_fryum: [500, 100, 9]
+
+mpdd:
+  # Added in Phase 2 (task 2.8, accepted proposal P0-1); downloaded with PI permission on 2026-12-02.
+  source_url: https://github.com/stepanje/MPDD (authors' SharePoint share linked from the README)
+  record: doi:10.1109/ICUMT54235.2021.9631567 (verified via OpenAlex)
+  archive: data/archives/mpdd/MPDD (file tree; SHA-256 list in data/archives/mpdd/SHA256SUMS.txt)
+  license: CC BY-NC-SA 4.0
+  categories:
+    metal_part: [bracket_black, bracket_brown, bracket_white, connector, metal_plate, tubes]
+
+mvtec_ad_2:
+  # Added for H6 (plan v6, Section 12); downloaded with PI permission on 2026-12-07. Private test folders are not used.
+  source_url: https://mvtec-datasets.com/datasets/mvtec_ad2/mvtec_ad_2.tar.gz
+  record: doi:10.1007/s11263-026-02743-0
+  archive: data/archives/mvtec_ad_2/mvtec_ad_2.tar.gz
+  license: CC BY-NC-SA 4.0
+  categories:
+    object: [can, fabric, fruit_jelly, rice, sheet_metal, vial, wallplugs, walnuts]
+  # train, validation, test_public good, test_public bad; arXiv 2503.21622v1, Table IV
+  reference_counts:
+    can: [412, 46, 72, 90]
+    fabric: [387, 43, 66, 90]
+    fruit_jelly: [263, 37, 20, 60]
+    rice: [313, 35, 42, 90]
+    sheet_metal: [137, 19, 24, 90]
+    vial: [291, 41, 35, 105]
+    wallplugs: [293, 33, 60, 90]
+    walnuts: [432, 48, 60, 90]

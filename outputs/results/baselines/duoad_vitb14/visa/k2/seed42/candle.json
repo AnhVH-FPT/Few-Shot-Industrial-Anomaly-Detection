@@ -1,0 +1,184 @@
+{
+  "schema_version": 1,
+  "method": "duoad_vitb14",
+  "dataset": "visa",
+  "category": "candle",
+  "k": 2,
+  "seed": 42,
+  "config": {
+    "method": "DuoAD",
+    "backbone": "dinov2_vitb14",
+    "registers": false,
+    "resolution": [
+      448,
+      448
+    ],
+    "layers_1based": [
+      8,
+      10,
+      12
+    ],
+    "layer_fusion": "score_avg",
+    "similarity_aggregation": "max",
+    "cosine_clamp": [
+      -1,
+      1
+    ],
+    "saliency": "last-layer CLS attention, (a - mean + 1).clamp(min=0)",
+    "image_score": "top1 (mean top 1%)",
+    "augmentation_mode": "auto (analysis on the K supports)",
+    "rot_tolerance": 0.017,
+    "flip_tolerance": 0.003,
+    "fp16": true,
+    "provenance": "re-implementation of official release code (github.com/inventec-ai-center/DuoAD)",
+    "selected_augmentation": {
+      "rotation_angles": [
+        0
+      ],
+      "flip": true,
+      "similarities": {
+        "test_mean": 0.9781025648117065,
+        "rot_mean": 0.9318135380744934,
+        "rot90_mean": 0.9362415671348572,
+        "flip_mean": 0.976115345954895
+      }
+    }
+  },
+  "config_hash": "8bbd93706e45feb3",
+  "metrics": {
+    "image_auroc": 0.9254999999999999,
+    "image_ap": 0.9427372603113028,
+    "image_f1_max": 0.8756218905472637,
+    "pixel_auroc": 0.9885279728709889,
+    "aupro": 0.9636436041222043,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 655,
+        "aupro": 0.9652571492326508,
+        "pixel_auroc": 0.9889467528399125
+      },
+      "0.1-1%": {
+        "n_regions": 53,
+        "aupro": 0.9438550930093339,
+        "pixel_auroc": 0.9883312146063606
+      },
+      ">1%": {
+        "n_regions": 6,
+        "aupro": 0.9622967777288346,
+        "pixel_auroc": 0.9887637341747918
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 37,
+        "image_auroc": 0.9491891891891893
+      },
+      "0.1-1%": {
+        "n_anomalous": 57,
+        "image_auroc": 0.902982456140351
+      },
+      ">1%": {
+        "n_anomalous": 6,
+        "image_auroc": 0.9933333333333333
+      }
+    },
+    "defect_type_auroc": {
+      "chunk of wax missing": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9299999999999999
+      },
+      "chunk of wax missing,damaged corner of packaging,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "chunk of wax missing,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.96
+      },
+      "chunk of wax missing,foreign particals on candle": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "damaged corner of packaging": {
+        "n_anomalous": 18,
+        "image_auroc": 0.9338888888888889
+      },
+      "damaged corner of packaging,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.28
+      },
+      "damaged corner of packaging,different colour spot,other": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "damaged corner of packaging,extra wax in candle": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "damaged corner of packaging,foreign particals on candle": {
+        "n_anomalous": 2,
+        "image_auroc": 1.0
+      },
+      "damaged corner of packaging,weird candle wick": {
+        "n_anomalous": 1,
+        "image_auroc": 0.96
+      },
+      "different colour spot": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9466666666666668
+      },
+      "different colour spot,foreign particals on candle": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "different colour spot,wax melded out of the candle": {
+        "n_anomalous": 1,
+        "image_auroc": 0.88
+      },
+      "extra wax in candle": {
+        "n_anomalous": 9,
+        "image_auroc": 0.9466666666666668
+      },
+      "foreign particals on candle": {
+        "n_anomalous": 12,
+        "image_auroc": 1.0
+      },
+      "foreign particals on candle,wax melded out of the candle": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "wax melded out of the candle": {
+        "n_anomalous": 12,
+        "image_auroc": 0.9966666666666666
+      },
+      "weird candle wick": {
+        "n_anomalous": 9,
+        "image_auroc": 0.73
+      },
+      "weird candle wick,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.25
+      }
+    },
+    "n_images": 200,
+    "n_regions": 714
+  },
+  "profile": {
+    "fit_seconds": 1.6849075999998604,
+    "score_seconds_per_image": 0.0019354345000101602,
+    "test_feature_seconds_per_image": 0.04038689799999702,
+    "approx_latency_ms_per_image": 42.32233250000718,
+    "peak_vram_allocated_gb_fit_and_score": 0.2302556037902832,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T03:29:31Z"
+}

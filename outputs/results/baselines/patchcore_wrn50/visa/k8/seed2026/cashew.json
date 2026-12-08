@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "method": "patchcore_wrn50",
+  "dataset": "visa",
+  "category": "cashew",
+  "k": 8,
+  "seed": 2026,
+  "config": {
+    "method": "PatchCore",
+    "backbone": "wide_resnet50_2 (IMAGENET1K_V1)",
+    "layers": [
+      "layer2",
+      "layer3"
+    ],
+    "image_size": 224,
+    "resize": "224x224, no center crop",
+    "patchsize": 3,
+    "embed_dim": 1024,
+    "coreset_ratio": 1.0,
+    "knn": "1-NN squared L2",
+    "image_score": "max patch score",
+    "fp16": false,
+    "provenance": "re-implementation of official code (github.com/amazon-science/patchcore-inspection)"
+  },
+  "config_hash": "ba2cfe61a770e7b4",
+  "metrics": {
+    "image_auroc": 0.9521999999999999,
+    "image_ap": 0.9768797396470925,
+    "image_f1_max": 0.9178743961352657,
+    "pixel_auroc": 0.9870581450070887,
+    "aupro": 0.9275359469864,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 88,
+        "aupro": 0.9098977356551016,
+        "pixel_auroc": 0.9580484793279997
+      },
+      "0.1-1%": {
+        "n_regions": 58,
+        "aupro": 0.9509985806880121,
+        "pixel_auroc": 0.9888604022716365
+      },
+      ">1%": {
+        "n_regions": 6,
+        "aupro": 0.9594242540631958,
+        "pixel_auroc": 0.9873342122643941
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 38,
+        "image_auroc": 0.9305263157894738
+      },
+      "0.1-1%": {
+        "n_anomalous": 56,
+        "image_auroc": 0.9617857142857142
+      },
+      ">1%": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      }
+    },
+    "defect_type_auroc": {
+      "burnt": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9259999999999999
+      },
+      "burnt,corner or edge breakage": {
+        "n_anomalous": 2,
+        "image_auroc": 0.88
+      },
+      "burnt,different colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.98
+      },
+      "burnt,same colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.98
+      },
+      "corner or edge breakage": {
+        "n_anomalous": 14,
+        "image_auroc": 0.9842857142857143
+      },
+      "corner or edge breakage,small scratches": {
+        "n_anomalous": 1,
+        "image_auroc": 0.96
+      },
+      "different colour spot": {
+        "n_anomalous": 9,
+        "image_auroc": 1.0
+      },
+      "different colour spot,same colour spot": {
+        "n_anomalous": 2,
+        "image_auroc": 1.0
+      },
+      "different colour spot,small holes": {
+        "n_anomalous": 1,
+        "image_auroc": 0.8200000000000001
+      },
+      "middle breakage": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      },
+      "middle breakage,same colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "middle breakage,small holes": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "same colour spot": {
+        "n_anomalous": 10,
+        "image_auroc": 0.79
+      },
+      "small holes": {
+        "n_anomalous": 20,
+        "image_auroc": 0.9890000000000001
+      },
+      "small scratches": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9333333333333333
+      },
+      "stuck together": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 150,
+    "n_regions": 152
+  },
+  "profile": {
+    "fit_seconds": 0.11746700000367127,
+    "score_seconds_per_image": 0.002994465999994039,
+    "test_feature_seconds_per_image": 0.03473437666665025,
+    "approx_latency_ms_per_image": 37.7288426666443,
+    "peak_vram_allocated_gb_fit_and_score": 0.40294885635375977,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T12:02:48Z"
+}

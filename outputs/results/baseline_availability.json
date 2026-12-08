@@ -1,0 +1,102 @@
+{
+  "policy": "Downloaded code is never executed (CLAUDE.md §7). Official code is read and re-implemented in src/fsiad/baselines/ on the shared splits, extractor and metric suite; deviations are listed per method.",
+  "methods": {
+    "PatchCore": {
+      "cite_key": "roth2022patchcore",
+      "official_code": "github.com/amazon-science/patchcore-inspection",
+      "cloned": true,
+      "local_copy": "data/archives/baseline_code/patchcore-inspection",
+      "commit": "fcaa92f124fb1ad74a7acf56726decd4b27cbcad",
+      "commit_date": "2023-03-06T11:20:39+01:00",
+      "license_first_line": "",
+      "status": "run (re-implementation of official code)",
+      "variants": [
+        "patchcore_wrn50"
+      ],
+      "deviations": [
+        "224 x 224 resize without center crop (native-resolution maps)",
+        "coreset ratio 1.0 (K <= 8 supports)"
+      ],
+      "sensitivity_variants": {
+        "patchcore_wrn50_native": "native protocol: 256 resize, 224 center crop, approximate greedy coreset 10%; out-of-crop border = minimum crop score (proposal P2-6)"
+      }
+    },
+    "AnomalyDINO": {
+      "cite_key": "damm2025anomalydino",
+      "official_code": "github.com/dammsi/AnomalyDINO",
+      "cloned": true,
+      "local_copy": "data/archives/baseline_code/AnomalyDINO",
+      "commit": "dd35b0f1f6ff6146d196fe4efd3457a58ebcb1e0",
+      "commit_date": "2026-11-12T17:56:44Z",
+      "license_first_line": "Apache License",
+      "status": "run (re-implementation of official code)",
+      "variants": [
+        "anomalydino_vits14_agnostic",
+        "anomalydino_vits14_no_aug",
+        "anomalydino_vitb14_agnostic",
+        "anomalydino_vitb14_no_aug"
+      ],
+      "deviations": [
+        "fp16 inference",
+        "exact (not randomized) PCA solver for masking",
+        "exact GPU 1-NN instead of faiss"
+      ],
+      "validation": "published-protocol gate (reproducibility_gates.json)",
+      "sensitivity_variants": {
+        "anomalydino_vitl14_agnostic": "ViT-L/14 backbone-scaling row, same protocol"
+      }
+    },
+    "SubspaceAD": {
+      "cite_key": "lendering2026subspacead",
+      "official_code": "github.com/CLendering/SubspaceAD",
+      "cloned": true,
+      "local_copy": "data/archives/baseline_code/SubspaceAD",
+      "commit": "ef56d5c8ab2f1feb7dda1c93b25cc3f73f0960d7",
+      "commit_date": "2026-08-17T14:58:47+02:00",
+      "license_first_line": "Apache License",
+      "status": "run (re-implementation of official code, equal backbone size)",
+      "variants": [
+        "subspacead_vitb14"
+      ],
+      "sensitivity_variants": {
+        "subspacead_vitl14": "ViT-L/14 without registers at 448 px, blocks 13-17 (authors' ViT-L layer set); the published ViT-G/14 at 672 px exceeds the reference GPU and was not downloaded (proposal P2-5)"
+      },
+      "deviations": [
+        "DINOv2 ViT-B/14 without registers at 448 px (paper: ViT-G/14 with registers at 672 px); blocks 8-9 as in the authors' backbone ablation for ViT-S/B",
+        "fp16 feature extraction",
+        "shared sigma_G = 4 pixel-map smoothing"
+      ]
+    },
+    "DuoAD": {
+      "cite_key": "tang2026duoad",
+      "official_code": "github.com/inventec-ai-center/DuoAD",
+      "cloned": true,
+      "local_copy": "data/archives/baseline_code/DuoAD",
+      "commit": "33ae1d2de6202ff8ffbfc7464077930c4e5b6ccb",
+      "commit_date": "2026-07-29T05:53:45Z",
+      "license_first_line": "GNU AFFERO GENERAL PUBLIC LICENSE",
+      "status": "run (re-implementation of official release code; PI decision 2026-12-02)",
+      "variants": [
+        "duoad_vitb14"
+      ],
+      "deviations": [
+        "DINOv2 ViT-B/14 without registers (release example: dinov2-with-registers-base)",
+        "auto augmentation analysis on the K supports instead of 30 test images (transductive) or 30 training normals ((K+30)-shot); K = 1 selects no augmentation",
+        "fp16 inference",
+        "shared bilinear upsampling + sigma_G = 4 pixel-map smoothing"
+      ]
+    },
+    "WinCLIP+": {
+      "cite_key": "jeong2023winclip",
+      "official_code": null,
+      "status": "run (re-implementation from the paper)",
+      "variants": [
+        "winclip_plus"
+      ],
+      "deviations": [
+        "fixed prompt lists; window encoding by token selection; simplified score fusion"
+      ]
+    }
+  },
+  "created_utc": "2026-12-04T07:53:42Z"
+}

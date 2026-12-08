@@ -1,0 +1,136 @@
+{
+  "schema_version": 1,
+  "method": "duoad_vitb14",
+  "dataset": "mvtec_ad",
+  "category": "pill",
+  "k": 1,
+  "seed": 789,
+  "config": {
+    "method": "DuoAD",
+    "backbone": "dinov2_vitb14",
+    "registers": false,
+    "resolution": [
+      448,
+      448
+    ],
+    "layers_1based": [
+      8,
+      10,
+      12
+    ],
+    "layer_fusion": "score_avg",
+    "similarity_aggregation": "max",
+    "cosine_clamp": [
+      -1,
+      1
+    ],
+    "saliency": "last-layer CLS attention, (a - mean + 1).clamp(min=0)",
+    "image_score": "top1 (mean top 1%)",
+    "augmentation_mode": "auto (analysis on the K supports)",
+    "rot_tolerance": 0.017,
+    "flip_tolerance": 0.003,
+    "fp16": true,
+    "provenance": "re-implementation of official release code (github.com/inventec-ai-center/DuoAD)",
+    "selected_augmentation": {
+      "rotation_angles": [
+        0
+      ],
+      "flip": false,
+      "similarities": {
+        "test_mean": NaN,
+        "rot_mean": NaN,
+        "rot90_mean": NaN,
+        "flip_mean": NaN
+      }
+    }
+  },
+  "config_hash": "90f9b324e7132d3e",
+  "metrics": {
+    "image_auroc": 0.9312602291325695,
+    "image_ap": 0.9873601274221306,
+    "image_f1_max": 0.9448275862068964,
+    "pixel_auroc": 0.9223860068556166,
+    "aupro": 0.9572909703751441,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 86,
+        "aupro": 0.9674252870440849,
+        "pixel_auroc": 0.9893822924382348
+      },
+      "0.1-1%": {
+        "n_regions": 90,
+        "aupro": 0.9773250951753304,
+        "pixel_auroc": 0.993036447676791
+      },
+      ">1%": {
+        "n_regions": 69,
+        "aupro": 0.9185283259469456,
+        "pixel_auroc": 0.9161036265378407
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 7,
+        "image_auroc": 0.5989010989010989
+      },
+      "0.1-1%": {
+        "n_anomalous": 61,
+        "image_auroc": 0.9010088272383355
+      },
+      ">1%": {
+        "n_anomalous": 73,
+        "image_auroc": 0.98840885142255
+      }
+    },
+    "defect_type_auroc": {
+      "color": {
+        "n_anomalous": 25,
+        "image_auroc": 0.7507692307692307
+      },
+      "combined": {
+        "n_anomalous": 17,
+        "image_auroc": 1.0
+      },
+      "contamination": {
+        "n_anomalous": 21,
+        "image_auroc": 0.9908424908424909
+      },
+      "crack": {
+        "n_anomalous": 26,
+        "image_auroc": 0.900887573964497
+      },
+      "faulty_imprint": {
+        "n_anomalous": 19,
+        "image_auroc": 0.9797570850202428
+      },
+      "pill_type": {
+        "n_anomalous": 9,
+        "image_auroc": 0.982905982905983
+      },
+      "scratch": {
+        "n_anomalous": 24,
+        "image_auroc": 0.9935897435897436
+      }
+    },
+    "n_images": 167,
+    "n_regions": 245
+  },
+  "profile": {
+    "fit_seconds": 0.46723019999990356,
+    "score_seconds_per_image": 0.0018100652694632874,
+    "test_feature_seconds_per_image": 0.03390852275449057,
+    "approx_latency_ms_per_image": 35.718588023953856,
+    "peak_vram_allocated_gb_fit_and_score": 0.2086319923400879,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-03T01:07:15Z"
+}

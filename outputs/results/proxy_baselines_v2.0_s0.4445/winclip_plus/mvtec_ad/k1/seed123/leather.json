@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "method": "winclip_plus",
+  "dataset": "mvtec_ad",
+  "category": "leather",
+  "k": 1,
+  "seed": 123,
+  "config": {
+    "method": "WinCLIP+",
+    "backbone": "OpenCLIP ViT-B-16-plus-240 (laion400m_e32)",
+    "resolution": 240,
+    "window_scales": [
+      2,
+      3
+    ],
+    "normal_states": [
+      "{}",
+      "flawless {}",
+      "perfect {}",
+      "unblemished {}",
+      "{} without flaw",
+      "{} without defect",
+      "{} without damage"
+    ],
+    "anomalous_states": [
+      "damaged {}",
+      "broken {}",
+      "{} with flaw",
+      "{} with defect",
+      "{} with damage"
+    ],
+    "n_templates": 22,
+    "fusion": "map = (zero-shot + few-shot) / 2; image = (global zs + max fs) / 2",
+    "fp16": true,
+    "provenance": "re-implementation from the paper (no official code released)"
+  },
+  "config_hash": "4a4b52a099511c3a",
+  "metrics": {
+    "image_auroc": 0.771484375,
+    "image_ap": 0.8924452963952825,
+    "image_f1_max": 0.8108108108108109,
+    "pixel_auroc": 0.7007445697820281,
+    "aupro": 0.5405181715845091,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 3,
+        "aupro": 0.981329615823123,
+        "pixel_auroc": 0.9959193070395899
+      },
+      "0.1-1%": {
+        "n_regions": 3,
+        "aupro": 0.9978274496976133,
+        "pixel_auroc": 0.999292693406664
+      },
+      ">1%": {
+        "n_regions": 26,
+        "aupro": 0.43688885746700307,
+        "pixel_auroc": 0.69622777240949
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 3,
+        "image_auroc": 1.0
+      },
+      "0.1-1%": {
+        "n_anomalous": 3,
+        "image_auroc": 1.0
+      },
+      ">1%": {
+        "n_anomalous": 26,
+        "image_auroc": 0.71875
+      }
+    },
+    "defect_type_auroc": {
+      "geo_displacement": {
+        "n_anomalous": 6,
+        "image_auroc": 0.38541666666666663
+      },
+      "geo_part_pose": {
+        "n_anomalous": 5,
+        "image_auroc": 0.7625
+      },
+      "geo_rotation": {
+        "n_anomalous": 5,
+        "image_auroc": 0.5875
+      },
+      "nongeo_blob": {
+        "n_anomalous": 8,
+        "image_auroc": 1.0
+      },
+      "nongeo_cutpaste": {
+        "n_anomalous": 8,
+        "image_auroc": 0.953125
+      }
+    },
+    "n_images": 48,
+    "n_regions": 32
+  },
+  "profile": {
+    "fit_seconds": 0.0629149000014877,
+    "score_seconds_per_image": 0.002167020833136727,
+    "test_feature_seconds_per_image": 0.0,
+    "approx_latency_ms_per_image": 2.167020833136727,
+    "peak_vram_allocated_gb_fit_and_score": 0.45150041580200195,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T11:56:36Z"
+}

@@ -1,0 +1,128 @@
+{
+  "schema_version": 1,
+  "method": "duoad_vitb14",
+  "dataset": "mvtec_ad",
+  "category": "wood",
+  "k": 4,
+  "seed": 2026,
+  "config": {
+    "method": "DuoAD",
+    "backbone": "dinov2_vitb14",
+    "registers": false,
+    "resolution": [
+      448,
+      448
+    ],
+    "layers_1based": [
+      8,
+      10,
+      12
+    ],
+    "layer_fusion": "score_avg",
+    "similarity_aggregation": "max",
+    "cosine_clamp": [
+      -1,
+      1
+    ],
+    "saliency": "last-layer CLS attention, (a - mean + 1).clamp(min=0)",
+    "image_score": "top1 (mean top 1%)",
+    "augmentation_mode": "auto (analysis on the K supports)",
+    "rot_tolerance": 0.017,
+    "flip_tolerance": 0.003,
+    "fp16": true,
+    "provenance": "re-implementation of official release code (github.com/inventec-ai-center/DuoAD)",
+    "selected_augmentation": {
+      "rotation_angles": [
+        0
+      ],
+      "flip": true,
+      "similarities": {
+        "test_mean": 0.8649150729179382,
+        "rot_mean": 0.760566234588623,
+        "rot90_mean": 0.8077768683433533,
+        "flip_mean": 0.864292323589325
+      }
+    }
+  },
+  "config_hash": "ea6c848b54e7e528",
+  "metrics": {
+    "image_auroc": 0.955078125,
+    "image_ap": 0.9805290716765175,
+    "image_f1_max": 0.9333333333333333,
+    "pixel_auroc": 0.9107676595259859,
+    "aupro": 0.8143637194346318,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 4,
+        "aupro": 0.9786127535428657,
+        "pixel_auroc": 0.9955234854907076
+      },
+      "0.1-1%": {
+        "n_regions": 4,
+        "aupro": 0.9986613305285547,
+        "pixel_auroc": 0.9991081903205736
+      },
+      ">1%": {
+        "n_regions": 24,
+        "aupro": 0.756272611900939,
+        "pixel_auroc": 0.9098331919355216
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 4,
+        "image_auroc": 0.8125
+      },
+      "0.1-1%": {
+        "n_anomalous": 4,
+        "image_auroc": 1.0
+      },
+      ">1%": {
+        "n_anomalous": 24,
+        "image_auroc": 0.9713541666666666
+      }
+    },
+    "defect_type_auroc": {
+      "geo_displacement": {
+        "n_anomalous": 6,
+        "image_auroc": 0.9583333333333334
+      },
+      "geo_part_pose": {
+        "n_anomalous": 5,
+        "image_auroc": 1.0
+      },
+      "geo_rotation": {
+        "n_anomalous": 5,
+        "image_auroc": 0.9125000000000001
+      },
+      "nongeo_blob": {
+        "n_anomalous": 8,
+        "image_auroc": 0.90625
+      },
+      "nongeo_cutpaste": {
+        "n_anomalous": 8,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 48,
+    "n_regions": 32
+  },
+  "profile": {
+    "fit_seconds": 2.4148663000087254,
+    "score_seconds_per_image": 0.004171962500246688,
+    "test_feature_seconds_per_image": 0.0,
+    "approx_latency_ms_per_image": 4.171962500246688,
+    "peak_vram_allocated_gb_fit_and_score": 0.26355695724487305,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-04T13:36:36Z"
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "method": "subspacead_vitb14",
+  "dataset": "mvtec_ad",
+  "category": "toothbrush",
+  "k": 1,
+  "seed": 42,
+  "config": {
+    "method": "SubspaceAD",
+    "backbone": "dinov2_vitb14",
+    "resolution": 448,
+    "blocks_0based": [
+      8,
+      7
+    ],
+    "layer_agg": "mean of raw hidden states",
+    "aug_count": 30,
+    "aug": "RandomRotation(0, 345)",
+    "no_aug_categories": [
+      "transistor"
+    ],
+    "pca_ev": 0.99,
+    "score": "squared reconstruction residual",
+    "image_score": "mean top 1% of 448x448 map",
+    "fp16": true,
+    "provenance": "re-implementation of official code (github.com/CLendering/SubspaceAD)",
+    "pca_k": 299
+  },
+  "config_hash": "033717082a784111",
+  "metrics": {
+    "image_auroc": 0.9944444444444445,
+    "image_ap": 0.9978136200716845,
+    "image_f1_max": 0.9836065573770492,
+    "pixel_auroc": 0.9910380592085473,
+    "aupro": 0.9478523920558539,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 16,
+        "aupro": 0.9112748733801068,
+        "pixel_auroc": 0.9754036926160706
+      },
+      "0.1-1%": {
+        "n_regions": 36,
+        "aupro": 0.9559731528180632,
+        "pixel_auroc": 0.9879073107511928
+      },
+      ">1%": {
+        "n_regions": 14,
+        "aupro": 0.9687733142967403,
+        "pixel_auroc": 0.9918984334544997
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 0,
+        "image_auroc": NaN
+      },
+      "0.1-1%": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9888888888888888
+      },
+      ">1%": {
+        "n_anomalous": 15,
+        "image_auroc": 1.0
+      }
+    },
+    "defect_type_auroc": {
+      "defective": {
+        "n_anomalous": 30,
+        "image_auroc": 0.9944444444444445
+      }
+    },
+    "n_images": 42,
+    "n_regions": 66
+  },
+  "profile": {
+    "fit_seconds": 1.8997403000030317,
+    "score_seconds_per_image": 0.01558644523815712,
+    "test_feature_seconds_per_image": 0.04750286666672937,
+    "approx_latency_ms_per_image": 63.08931190488649,
+    "peak_vram_allocated_gb_fit_and_score": 0.2192516326904297,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T12:01:45Z"
+}

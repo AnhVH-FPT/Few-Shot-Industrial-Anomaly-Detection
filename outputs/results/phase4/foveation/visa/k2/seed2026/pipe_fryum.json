@@ -1,0 +1,562 @@
+{
+  "dataset": "visa",
+  "category": "pipe_fryum",
+  "k": 2,
+  "seed": 2026,
+  "system": {
+    "system": "foveated anomalydino_vitb14_agnostic (plan v5, Section 11.4)",
+    "coarse_resolution": 448,
+    "fine_short_side": 896,
+    "tile_px": 224,
+    "budgets": [
+      0,
+      2,
+      4,
+      8,
+      16
+    ],
+    "rotations": [
+      0,
+      45,
+      90,
+      135,
+      180,
+      225,
+      270,
+      315
+    ],
+    "normalization": "median/IQR of leave-one-support-out (K>=2) or 2x2 spatial-block (K=1) patch scores per scale",
+    "fusion": "max inside refined tiles",
+    "control": "single 672-px pass of the primary system"
+  },
+  "normalizers": {
+    "coarse": [
+      0.11767578125,
+      0.06640625
+    ],
+    "fine": [
+      0.1640625,
+      0.1075439453125
+    ],
+    "image": [
+      0.2750799005681818,
+      0.010564630681818232
+    ],
+    "n_reference_units": 2
+  },
+  "fit_seconds": 2.4925813999980164,
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-06T23:16:18Z",
+  "foveated": {
+    "0": {
+      "image_auroc": 0.9785999999999999,
+      "image_ap": 0.990420387876275,
+      "image_f1_max": 0.9552238805970149,
+      "pixel_auroc": 0.9885191670031909,
+      "aupro": 0.9738119490139476,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 231,
+          "aupro": 0.9707548402844595,
+          "pixel_auroc": 0.9958017147175928
+        },
+        "0.1-1%": {
+          "n_regions": 48,
+          "aupro": 0.9914652802370058,
+          "pixel_auroc": 0.9975083227316756
+        },
+        ">1%": {
+          "n_regions": 10,
+          "aupro": 0.9596951707944489,
+          "pixel_auroc": 0.9876695246063844
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 39,
+          "image_auroc": 0.9564102564102565
+        },
+        "0.1-1%": {
+          "n_anomalous": 50,
+          "image_auroc": 0.9912
+        },
+        ">1%": {
+          "n_anomalous": 11,
+          "image_auroc": 1.0
+        }
+      },
+      "defect_type_auroc": {
+        "burnt": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9733333333333334
+        },
+        "burnt,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "corner and edge breakage": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9946666666666667
+        },
+        "different colour spot": {
+          "n_anomalous": 10,
+          "image_auroc": 0.994
+        },
+        "middle breakage,small cracks": {
+          "n_anomalous": 6,
+          "image_auroc": 1.0
+        },
+        "middle breakage,small scratches,small cracks": {
+          "n_anomalous": 4,
+          "image_auroc": 1.0
+        },
+        "similar colour spot": {
+          "n_anomalous": 20,
+          "image_auroc": 0.92
+        },
+        "similar colour spot,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "small scratches": {
+          "n_anomalous": 18,
+          "image_auroc": 1.0
+        },
+        "stuck together": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 289,
+      "mean_tiles_refined": 0.0,
+      "mean_tiles_available": 20.0
+    },
+    "2": {
+      "image_auroc": 0.9785999999999999,
+      "image_ap": 0.990420387876275,
+      "image_f1_max": 0.9552238805970149,
+      "pixel_auroc": 0.9891659473125767,
+      "aupro": 0.9754240061961987,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 231,
+          "aupro": 0.9725701433786434,
+          "pixel_auroc": 0.9959044863013844
+        },
+        "0.1-1%": {
+          "n_regions": 48,
+          "aupro": 0.9920143790274385,
+          "pixel_auroc": 0.9977101500896504
+        },
+        ">1%": {
+          "n_regions": 10,
+          "aupro": 0.9617144476917793,
+          "pixel_auroc": 0.9883624048140082
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 39,
+          "image_auroc": 0.9564102564102565
+        },
+        "0.1-1%": {
+          "n_anomalous": 50,
+          "image_auroc": 0.9912
+        },
+        ">1%": {
+          "n_anomalous": 11,
+          "image_auroc": 1.0
+        }
+      },
+      "defect_type_auroc": {
+        "burnt": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9733333333333334
+        },
+        "burnt,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "corner and edge breakage": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9946666666666667
+        },
+        "different colour spot": {
+          "n_anomalous": 10,
+          "image_auroc": 0.994
+        },
+        "middle breakage,small cracks": {
+          "n_anomalous": 6,
+          "image_auroc": 1.0
+        },
+        "middle breakage,small scratches,small cracks": {
+          "n_anomalous": 4,
+          "image_auroc": 1.0
+        },
+        "similar colour spot": {
+          "n_anomalous": 20,
+          "image_auroc": 0.92
+        },
+        "similar colour spot,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "small scratches": {
+          "n_anomalous": 18,
+          "image_auroc": 1.0
+        },
+        "stuck together": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 289,
+      "mean_tiles_refined": 2.0,
+      "mean_tiles_available": 20.0
+    },
+    "4": {
+      "image_auroc": 0.9785999999999999,
+      "image_ap": 0.990420387876275,
+      "image_f1_max": 0.9552238805970149,
+      "pixel_auroc": 0.9891090191063188,
+      "aupro": 0.977098073593057,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 231,
+          "aupro": 0.9745980280739355,
+          "pixel_auroc": 0.996043034402273
+        },
+        "0.1-1%": {
+          "n_regions": 48,
+          "aupro": 0.992362450275639,
+          "pixel_auroc": 0.9977726637027948
+        },
+        ">1%": {
+          "n_regions": 10,
+          "aupro": 0.9615801170083664,
+          "pixel_auroc": 0.9882920123309168
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 39,
+          "image_auroc": 0.9564102564102565
+        },
+        "0.1-1%": {
+          "n_anomalous": 50,
+          "image_auroc": 0.9912
+        },
+        ">1%": {
+          "n_anomalous": 11,
+          "image_auroc": 1.0
+        }
+      },
+      "defect_type_auroc": {
+        "burnt": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9733333333333334
+        },
+        "burnt,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "corner and edge breakage": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9946666666666667
+        },
+        "different colour spot": {
+          "n_anomalous": 10,
+          "image_auroc": 0.994
+        },
+        "middle breakage,small cracks": {
+          "n_anomalous": 6,
+          "image_auroc": 1.0
+        },
+        "middle breakage,small scratches,small cracks": {
+          "n_anomalous": 4,
+          "image_auroc": 1.0
+        },
+        "similar colour spot": {
+          "n_anomalous": 20,
+          "image_auroc": 0.92
+        },
+        "similar colour spot,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "small scratches": {
+          "n_anomalous": 18,
+          "image_auroc": 1.0
+        },
+        "stuck together": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 289,
+      "mean_tiles_refined": 4.0,
+      "mean_tiles_available": 20.0
+    },
+    "8": {
+      "image_auroc": 0.9785999999999999,
+      "image_ap": 0.990420387876275,
+      "image_f1_max": 0.9552238805970149,
+      "pixel_auroc": 0.9888337746502243,
+      "aupro": 0.9765316726025908,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 231,
+          "aupro": 0.9739487237136141,
+          "pixel_auroc": 0.995990287875665
+        },
+        "0.1-1%": {
+          "n_regions": 48,
+          "aupro": 0.9922875313872735,
+          "pixel_auroc": 0.9977504464651885
+        },
+        ">1%": {
+          "n_regions": 10,
+          "aupro": 0.9605696697714711,
+          "pixel_auroc": 0.9879924663502683
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 39,
+          "image_auroc": 0.9564102564102565
+        },
+        "0.1-1%": {
+          "n_anomalous": 50,
+          "image_auroc": 0.9912
+        },
+        ">1%": {
+          "n_anomalous": 11,
+          "image_auroc": 1.0
+        }
+      },
+      "defect_type_auroc": {
+        "burnt": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9733333333333334
+        },
+        "burnt,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "corner and edge breakage": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9946666666666667
+        },
+        "different colour spot": {
+          "n_anomalous": 10,
+          "image_auroc": 0.994
+        },
+        "middle breakage,small cracks": {
+          "n_anomalous": 6,
+          "image_auroc": 1.0
+        },
+        "middle breakage,small scratches,small cracks": {
+          "n_anomalous": 4,
+          "image_auroc": 1.0
+        },
+        "similar colour spot": {
+          "n_anomalous": 20,
+          "image_auroc": 0.92
+        },
+        "similar colour spot,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "small scratches": {
+          "n_anomalous": 18,
+          "image_auroc": 1.0
+        },
+        "stuck together": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 289,
+      "mean_tiles_refined": 8.0,
+      "mean_tiles_available": 20.0
+    },
+    "16": {
+      "image_auroc": 0.9785999999999999,
+      "image_ap": 0.990420387876275,
+      "image_f1_max": 0.9552238805970149,
+      "pixel_auroc": 0.9888662544320833,
+      "aupro": 0.9764082954518932,
+      "p3_pixel_by_region_size": {
+        "<0.1%": {
+          "n_regions": 231,
+          "aupro": 0.9737962988149929,
+          "pixel_auroc": 0.9959783522907811
+        },
+        "0.1-1%": {
+          "n_regions": 48,
+          "aupro": 0.9922775661207388,
+          "pixel_auroc": 0.9977475226280309
+        },
+        ">1%": {
+          "n_regions": 10,
+          "aupro": 0.9605729185538281,
+          "pixel_auroc": 0.9880286390675775
+        }
+      },
+      "p3_image_by_defect_area": {
+        "<0.1%": {
+          "n_anomalous": 39,
+          "image_auroc": 0.9564102564102565
+        },
+        "0.1-1%": {
+          "n_anomalous": 50,
+          "image_auroc": 0.9912
+        },
+        ">1%": {
+          "n_anomalous": 11,
+          "image_auroc": 1.0
+        }
+      },
+      "defect_type_auroc": {
+        "burnt": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9733333333333334
+        },
+        "burnt,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "corner and edge breakage": {
+          "n_anomalous": 15,
+          "image_auroc": 0.9946666666666667
+        },
+        "different colour spot": {
+          "n_anomalous": 10,
+          "image_auroc": 0.994
+        },
+        "middle breakage,small cracks": {
+          "n_anomalous": 6,
+          "image_auroc": 1.0
+        },
+        "middle breakage,small scratches,small cracks": {
+          "n_anomalous": 4,
+          "image_auroc": 1.0
+        },
+        "similar colour spot": {
+          "n_anomalous": 20,
+          "image_auroc": 0.92
+        },
+        "similar colour spot,small scratches": {
+          "n_anomalous": 1,
+          "image_auroc": 1.0
+        },
+        "small scratches": {
+          "n_anomalous": 18,
+          "image_auroc": 1.0
+        },
+        "stuck together": {
+          "n_anomalous": 10,
+          "image_auroc": 1.0
+        }
+      },
+      "n_images": 150,
+      "n_regions": 289,
+      "mean_tiles_refined": 16.0,
+      "mean_tiles_available": 20.0
+    }
+  },
+  "single_672": {
+    "image_auroc": 0.9561999999999999,
+    "image_ap": 0.9803883773609272,
+    "image_f1_max": 0.9285714285714285,
+    "pixel_auroc": 0.9914059645610445,
+    "aupro": 0.9758830538088161,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 231,
+        "aupro": 0.9727975173263759,
+        "pixel_auroc": 0.9962741206398887
+      },
+      "0.1-1%": {
+        "n_regions": 48,
+        "aupro": 0.9921278692566615,
+        "pixel_auroc": 0.9975949433045969
+      },
+      ">1%": {
+        "n_regions": 10,
+        "aupro": 0.9691838324035289,
+        "pixel_auroc": 0.9908242039829142
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 39,
+        "image_auroc": 0.9035897435897435
+      },
+      "0.1-1%": {
+        "n_anomalous": 50,
+        "image_auroc": 0.9876
+      },
+      ">1%": {
+        "n_anomalous": 11,
+        "image_auroc": 1.0
+      }
+    },
+    "defect_type_auroc": {
+      "burnt": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9720000000000001
+      },
+      "burnt,small scratches": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "corner and edge breakage": {
+        "n_anomalous": 15,
+        "image_auroc": 0.9693333333333334
+      },
+      "different colour spot": {
+        "n_anomalous": 10,
+        "image_auroc": 0.9339999999999999
+      },
+      "middle breakage,small cracks": {
+        "n_anomalous": 6,
+        "image_auroc": 1.0
+      },
+      "middle breakage,small scratches,small cracks": {
+        "n_anomalous": 4,
+        "image_auroc": 1.0
+      },
+      "similar colour spot": {
+        "n_anomalous": 20,
+        "image_auroc": 0.864
+      },
+      "similar colour spot,small scratches": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      },
+      "small scratches": {
+        "n_anomalous": 18,
+        "image_auroc": 0.9933333333333333
+      },
+      "stuck together": {
+        "n_anomalous": 10,
+        "image_auroc": 1.0
+      }
+    },
+    "n_images": 150,
+    "n_regions": 289
+  }
+}

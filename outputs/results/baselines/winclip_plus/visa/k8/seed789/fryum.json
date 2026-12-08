@@ -1,0 +1,150 @@
+{
+  "schema_version": 1,
+  "method": "winclip_plus",
+  "dataset": "visa",
+  "category": "fryum",
+  "k": 8,
+  "seed": 789,
+  "config": {
+    "method": "WinCLIP+",
+    "backbone": "OpenCLIP ViT-B-16-plus-240 (laion400m_e32)",
+    "resolution": 240,
+    "window_scales": [
+      2,
+      3
+    ],
+    "normal_states": [
+      "{}",
+      "flawless {}",
+      "perfect {}",
+      "unblemished {}",
+      "{} without flaw",
+      "{} without defect",
+      "{} without damage"
+    ],
+    "anomalous_states": [
+      "damaged {}",
+      "broken {}",
+      "{} with flaw",
+      "{} with defect",
+      "{} with damage"
+    ],
+    "n_templates": 22,
+    "fusion": "map = (zero-shot + few-shot) / 2; image = (global zs + max fs) / 2",
+    "fp16": true,
+    "provenance": "re-implementation from the paper (no official code released)"
+  },
+  "config_hash": "4a4b52a099511c3a",
+  "metrics": {
+    "image_auroc": 0.8426,
+    "image_ap": 0.9250289384373035,
+    "image_f1_max": 0.8363636363636363,
+    "pixel_auroc": 0.8958566975553638,
+    "aupro": 0.7908367224360421,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 482,
+        "aupro": 0.792425744051934,
+        "pixel_auroc": 0.9362906188222273
+      },
+      "0.1-1%": {
+        "n_regions": 47,
+        "aupro": 0.8340525485134078,
+        "pixel_auroc": 0.9508985996975895
+      },
+      ">1%": {
+        "n_regions": 21,
+        "aupro": 0.6576437584124205,
+        "pixel_auroc": 0.8928747392935557
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 36,
+        "image_auroc": 0.7166666666666666
+      },
+      "0.1-1%": {
+        "n_anomalous": 39,
+        "image_auroc": 0.9512820512820512
+      },
+      ">1%": {
+        "n_anomalous": 25,
+        "image_auroc": 0.8543999999999999
+      }
+    },
+    "defect_type_auroc": {
+      "burnt": {
+        "n_anomalous": 9,
+        "image_auroc": 0.9644444444444444
+      },
+      "corner or edge breakage": {
+        "n_anomalous": 8,
+        "image_auroc": 0.885
+      },
+      "corner or edge breakage,small scratches": {
+        "n_anomalous": 1,
+        "image_auroc": 0.98
+      },
+      "different colour spot": {
+        "n_anomalous": 14,
+        "image_auroc": 0.69
+      },
+      "different colour spot,similar colour spot": {
+        "n_anomalous": 4,
+        "image_auroc": 0.805
+      },
+      "fryum stuck together": {
+        "n_anomalous": 20,
+        "image_auroc": 0.834
+      },
+      "middle breakage": {
+        "n_anomalous": 18,
+        "image_auroc": 0.9366666666666666
+      },
+      "middle breakage,similar colour spot": {
+        "n_anomalous": 1,
+        "image_auroc": 0.9
+      },
+      "middle breakage,small scratches": {
+        "n_anomalous": 2,
+        "image_auroc": 0.72
+      },
+      "similar colour spot": {
+        "n_anomalous": 12,
+        "image_auroc": 0.8816666666666667
+      },
+      "similar colour spot,other": {
+        "n_anomalous": 1,
+        "image_auroc": 0.96
+      },
+      "similar colour spot,small scratches": {
+        "n_anomalous": 4,
+        "image_auroc": 0.9199999999999999
+      },
+      "small scratches": {
+        "n_anomalous": 6,
+        "image_auroc": 0.59
+      }
+    },
+    "n_images": 150,
+    "n_regions": 550
+  },
+  "profile": {
+    "fit_seconds": 0.560116200002085,
+    "score_seconds_per_image": 0.002755331333319191,
+    "test_feature_seconds_per_image": 0.10946834866665692,
+    "approx_latency_ms_per_image": 112.22367999997611,
+    "peak_vram_allocated_gb_fit_and_score": 0.46468257904052734,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T13:18:41Z"
+}

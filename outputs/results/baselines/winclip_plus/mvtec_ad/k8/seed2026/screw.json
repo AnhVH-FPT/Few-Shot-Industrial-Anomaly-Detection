@@ -1,0 +1,118 @@
+{
+  "schema_version": 1,
+  "method": "winclip_plus",
+  "dataset": "mvtec_ad",
+  "category": "screw",
+  "k": 8,
+  "seed": 2026,
+  "config": {
+    "method": "WinCLIP+",
+    "backbone": "OpenCLIP ViT-B-16-plus-240 (laion400m_e32)",
+    "resolution": 240,
+    "window_scales": [
+      2,
+      3
+    ],
+    "normal_states": [
+      "{}",
+      "flawless {}",
+      "perfect {}",
+      "unblemished {}",
+      "{} without flaw",
+      "{} without defect",
+      "{} without damage"
+    ],
+    "anomalous_states": [
+      "damaged {}",
+      "broken {}",
+      "{} with flaw",
+      "{} with defect",
+      "{} with damage"
+    ],
+    "n_templates": 22,
+    "fusion": "map = (zero-shot + few-shot) / 2; image = (global zs + max fs) / 2",
+    "fp16": true,
+    "provenance": "re-implementation from the paper (no official code released)"
+  },
+  "config_hash": "4a4b52a099511c3a",
+  "metrics": {
+    "image_auroc": 0.7755687640910023,
+    "image_ap": 0.9003463081526684,
+    "image_f1_max": 0.874074074074074,
+    "pixel_auroc": 0.9750474805699785,
+    "aupro": 0.8981651622804745,
+    "p3_pixel_by_region_size": {
+      "<0.1%": {
+        "n_regions": 17,
+        "aupro": 0.7650388773673588,
+        "pixel_auroc": 0.9361441315697202
+      },
+      "0.1-1%": {
+        "n_regions": 117,
+        "aupro": 0.9167606887480314,
+        "pixel_auroc": 0.9756736344876512
+      },
+      ">1%": {
+        "n_regions": 1,
+        "aupro": 0.9856354090993101,
+        "pixel_auroc": 0.995690622729793
+      }
+    },
+    "p3_image_by_defect_area": {
+      "<0.1%": {
+        "n_anomalous": 1,
+        "image_auroc": 0.7073170731707317
+      },
+      "0.1-1%": {
+        "n_anomalous": 117,
+        "image_auroc": 0.7742338961851156
+      },
+      ">1%": {
+        "n_anomalous": 1,
+        "image_auroc": 1.0
+      }
+    },
+    "defect_type_auroc": {
+      "manipulated_front": {
+        "n_anomalous": 24,
+        "image_auroc": 0.6219512195121951
+      },
+      "scratch_head": {
+        "n_anomalous": 24,
+        "image_auroc": 0.8028455284552847
+      },
+      "scratch_neck": {
+        "n_anomalous": 25,
+        "image_auroc": 0.8146341463414635
+      },
+      "thread_side": {
+        "n_anomalous": 23,
+        "image_auroc": 0.7529162248144221
+      },
+      "thread_top": {
+        "n_anomalous": 23,
+        "image_auroc": 0.887592788971368
+      }
+    },
+    "n_images": 160,
+    "n_regions": 135
+  },
+  "profile": {
+    "fit_seconds": 0.6403725999989547,
+    "score_seconds_per_image": 0.0032460112499848037,
+    "test_feature_seconds_per_image": 0.11179763312502473,
+    "approx_latency_ms_per_image": 115.04364437500953,
+    "peak_vram_allocated_gb_fit_and_score": 0.4660153388977051,
+    "note": "timings exclude disk I/O; test features are computed once per category"
+  },
+  "environment": {
+    "python": "3.13.14",
+    "platform": "Windows-11-10.0.26200-SP0",
+    "numpy": "2.3.5",
+    "torch": "2.11.0+cu128",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+    "gpu_total_mem_gb": 8.0
+  },
+  "created_utc": "2026-12-02T12:34:00Z"
+}
