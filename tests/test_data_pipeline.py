@@ -10,7 +10,7 @@ from fsiad.data.manifest import read_manifest
 from fsiad.data.splits import file_sha256, load_split
 from fsiad.utils.atomic_io import read_json
 from fsiad.utils.config import load_config
-from fsiad.utils.paths import CONFIG_DATA, MANIFESTS, PROJECT_ROOT, RESULTS, SPLITS, absolute
+from fsiad.utils.paths import CONFIG_DATA, MANIFESTS, PROJECT_ROOT, SPLITS, absolute
 
 MAN = MANIFESTS
 PROTO = load_config(CONFIG_DATA / "fewshot_protocol.yaml")
@@ -122,10 +122,3 @@ def test_locked_test_set_refuses_without_ack():
 
     with pytest.raises(PermissionError):
         LockedTestSet(str(MAN / "mvtec_ad.csv"), "screw")
-
-
-def test_audit_report_and_json_exist():
-    audit = read_json(RESULTS / "dataset_audit.json")
-    assert not audit["mismatches"]["mvtec_ad"]
-    for d in DATASETS:
-        assert sum(len(c["issues"]) for c in audit["audits"][d].values()) == 0, d

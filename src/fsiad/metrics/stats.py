@@ -1,4 +1,4 @@
-"""Pre-registered statistical protocol (Section 4.2): paired two-sided Wilcoxon signed-rank tests
+"""Paired two-sided Wilcoxon signed-rank tests
 (zero_method="pratt") over (category, seed) pairs, Holm-Bonferroni correction within a hypothesis
 family, median paired difference with a percentile bootstrap CI, and matched-pairs rank-biserial r."""
 from __future__ import annotations

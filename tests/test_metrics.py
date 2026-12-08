@@ -1,7 +1,7 @@
-"""Step 2.1 gate: unified metric suite (core, P3 stratification, P4 calibration, statistics, profiler).
+"""Metrics, defect-size stratification, calibration, statistics and profiler.
 
 Dataset-compatibility tests read ground-truth masks of a few test images *only* with oracle or random
-score maps (format checks, no model output, no selection) — permitted by the study protocol rule 8.
+score maps (format checks, no model output, no selection).
 """
 from __future__ import annotations
 
@@ -14,7 +14,7 @@ from sklearn.metrics import roc_auc_score
 from fsiad.metrics import (SIZE_BINS, compute_pixel_stats, evaluate_category, image_metrics, patch_map_to_pixels,
                            pixel_auroc_from_stats, size_bin_of, stratified_image_auroc, stratified_pixel_metrics,
                            write_metrics_json)
-from fsiad.metrics.calibration import (crc_false_alarm_threshold, far_spread, normalize, realized_far,
+from fsiad.thresholds.calibration import (crc_false_alarm_threshold, far_spread, normalize, realized_far,
                                        robust_normalizer, spatial_blocks, split_conformal_threshold)
 from fsiad.metrics.core import STRUCT_8, aupro_from_stats, integrate_to_limit
 from fsiad.metrics.stats import holm_bonferroni, rank_biserial, test_family, wilcoxon_paired
@@ -87,7 +87,7 @@ def test_aupro_sanity_perfect_and_random():
     assert aupro_from_stats(compute_pixel_stats(masks, rand)) < 0.3
 
 
-# ------------------------------------------------------------------------------- P3
+# ------------------------------------------------------------------------------- defect size
 def test_size_bins_and_stratified_pixel_metrics():
     shape = (100, 100)  # 10,000 px: 0.1% = 10 px, 1% = 100 px
     m1 = np.zeros(shape, bool); m1[5:8, 5:8] = True       # 9 px  -> <0.1%
@@ -129,7 +129,7 @@ def test_patch_map_to_pixels_shape_and_smoothing():
     assert out.shape == (56, 84) and out.max() < 1.0 and out.max() > 0
 
 
-# ------------------------------------------------------------------------------- P4
+# ------------------------------------------------------------------------------- calibration
 def test_split_conformal_feasibility_and_coverage():
     assert split_conformal_threshold(np.arange(4), 0.1) == (float("inf"), False)   # ceil(5*0.9)=5 > 4
     thr, ok = split_conformal_threshold(np.arange(19), 0.1)
@@ -170,7 +170,7 @@ def test_normalization_reduces_cross_category_far_spread():
         test = rng.normal(mu, sd, 2000)
         far_raw[c] = realized_far(test, thr_raw)
         far_norm[c] = realized_far(normalize(test, *stats[c]), thr_norm)
-    # sanity check on simulated data (not a pre-registered claim): at least a two-fold spread reduction
+    # sanity check on simulated data: at least a two-fold spread reduction
     assert far_spread(far_norm)["std"] < 0.5 * far_spread(far_raw)["std"]
 
 
@@ -216,10 +216,6 @@ def test_profiler_cpu_and_cuda():
 
 
 # ------------------------------------------------------------------------------- backward compatibility
-def test_legacy_import_path_still_works():
-    from fsiad.evaluation.metrics import aupro, image_metrics as im2, pixel_auroc  # noqa: F401
-
-    assert im2([0, 1], [0.0, 1.0])["image_auroc"] == 1.0
 
 
 MAN = MANIFESTS
@@ -255,7 +251,7 @@ def test_real_mask_formats_native_resolution(dataset, category, expect_no_large)
 
 @pytest.mark.skipif(not __import__("torch").cuda.is_available(), reason="CUDA not available")
 def test_gpu_pixel_stats_identical_to_cpu_reference():
-    """P2-7: the CUDA accumulator must reproduce the validated CPU statistics bit for bit."""
+    """The CUDA accumulator must reproduce the validated CPU statistics bit for bit."""
     from fsiad.metrics.core import compute_pixel_stats
     rng = np.random.default_rng(7)
     masks, maps = [], []

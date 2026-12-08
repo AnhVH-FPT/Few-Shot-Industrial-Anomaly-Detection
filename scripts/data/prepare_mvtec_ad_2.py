@@ -1,6 +1,6 @@
-"""Extract MVTec AD 2, build the manifest, the fixed image sets of H6 and the few-shot splits, and audit the files.
+"""Extract MVTec AD 2, build the manifest, the fixed image sets and the few-shot splits, and audit the files.
 
-Image sets (plan v6, Section 12.2), decided by folder and by the lighting label in the file name only:
+Image sets, decided by folder and by the lighting label in the file name only:
   primary_normal         validation/good and test_public/good, regular lighting
   lighting_shift_normal  validation/good and test_public/good, any other lighting
   primary_anomalous      test_public/bad, regular lighting
@@ -112,7 +112,7 @@ def main() -> None:
     files = generate_splits(DS, rows, proto["shots"], proto["seeds"], proto["val_normal_size"], SPLITS, MANIFEST, resume=args.auto_resume)
     atomic_write_json(SPLITS / DS / "index.json",
                       {"protocol": proto, "files": {p.relative_to(PROJECT_ROOT).as_posix(): file_sha256(p) for p in sorted(files)}})
-    atomic_write_json(SPLITS / DS / "image_sets.json", {"rule": "plan v6, Section 12.2", "manifest_sha256": file_sha256(MANIFEST), "categories": sets})
+    atomic_write_json(SPLITS / DS / "image_sets.json", {"rule": "folder and lighting label", "manifest_sha256": file_sha256(MANIFEST), "categories": sets})
     issues = [i for a in audit.values() for i in a["issues"]]
     n_sets = {n: sum(len(s[n]) for s in sets.values()) for n in ("primary_normal", "lighting_shift_normal", "primary_anomalous")}
     atomic_write_json(RESULTS / "mvtec_ad_2_audit.json", {
@@ -122,7 +122,7 @@ def main() -> None:
         "created_utc": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())})
     log.info(f"MVTec AD 2: {len(rows)} images, {len(issues)} issues, count mismatches {mismatch}, image sets {n_sets}")
     if issues or mismatch:
-        raise SystemExit("stop: the files differ from the published counts (plan v6, Section 12.5)")
+        raise SystemExit("stop: the files differ from the published counts")
 
 
 if __name__ == "__main__":

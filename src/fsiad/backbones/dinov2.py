@@ -10,7 +10,7 @@ Two input pipelines are provided:
 
 * ``preprocess_short_side``: resize the shorter side to R (bicubic, antialiased), normalize with the
   ImageNet statistics and crop the bottom/right remainder so that both sides are multiples of 14.
-  This is the pipeline of the official AnomalyDINO code and the one fixed in the research plan (§1).
+  This is the pipeline of the official AnomalyDINO code.
 * ``preprocess_square``: resize to R x R (bicubic), as in the official SubspaceAD code.
 """
 from __future__ import annotations

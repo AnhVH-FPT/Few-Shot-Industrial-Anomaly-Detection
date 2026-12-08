@@ -1,4 +1,4 @@
-"""Latency and peak-VRAM profiler (H4; pre-registration Section 4.1).
+"""Latency and peak-VRAM profiler.
 
 Protocol: batch 1, warm-up images excluded, CUDA events around the timed call, device synchronized,
 peak *allocated* memory from torch.cuda.max_memory_allocated after resetting peak statistics.

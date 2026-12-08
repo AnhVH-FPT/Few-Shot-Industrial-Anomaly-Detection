@@ -1,9 +1,9 @@
-"""Image- and pixel-level anomaly detection metrics (pre-registered definitions, Section 6.3).
+"""Image- and pixel-level anomaly detection metrics.
 
 Pixel metrics are computed at native ground-truth resolution with ``N_BINS`` uniformly spaced
 score thresholds between the per-category minimum and maximum score. All pixel quantities are
 derived from one ``PixelStats`` object (non-defect histogram + one histogram per ground-truth
-region), which makes P-AUROC, AUPRO and the defect-size stratification of P3 consistent by
+region), which makes P-AUROC, AUPRO and the defect-size stratification consistent by
 construction and keeps memory linear in the number of pixels.
 """
 from __future__ import annotations

@@ -7,7 +7,6 @@ PROJECT_ROOT = Path(__file__).resolve().parents[3]
 
 CONFIGS = PROJECT_ROOT / "configs"
 CONFIG_DATA = CONFIGS / "data"
-CONFIG_EXPERIMENTS = CONFIGS / "experiments"
 
 DATA = PROJECT_ROOT / "data"
 DATA_ARCHIVES = DATA / "archives"
@@ -20,12 +19,9 @@ TORCH_HUB = WEIGHTS / "torch_hub"             # torch.hub directory (facebookres
 
 OUTPUTS = PROJECT_ROOT / "outputs"
 RESULTS = OUTPUTS / "results"
-FIGURES = OUTPUTS / "figures"
 CHECKPOINTS = OUTPUTS / "checkpoints"
-PAPER = OUTPUTS / "paper"                     # numbers, tables and figures of the article
 
 LOGS = PROJECT_ROOT / "logs"
-FROZEN_PLANS = PROJECT_ROOT / "study_plan" / "frozen_plans.json"
 
 
 def rel(path: str | Path) -> str:

@@ -2,8 +2,8 @@
 import numpy as np
 import pytest
 
-from fsiad.metrics import threshold_rules as tr
-from fsiad.metrics.calibration import robust_normalizer
+from fsiad.thresholds import rules as tr
+from fsiad.thresholds.calibration import robust_normalizer
 
 
 def test_median_iqr_equals_the_h6_normalizer():

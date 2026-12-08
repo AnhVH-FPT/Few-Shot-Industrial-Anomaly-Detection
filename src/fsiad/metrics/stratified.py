@@ -1,4 +1,4 @@
-"""Defect-size-stratified and defect-type metrics (P3 analysis axis; pre-registration Section 6.3).
+"""Defect-size-stratified and defect-type metrics.
 
 Regions (8-connected ground-truth components) are binned by area as a fraction of the image area.
 Bin-wise AUPRO averages per-region overlap over the regions of a bin with the FPR from all
@@ -52,7 +52,7 @@ def stratified_image_auroc(labels: Sequence[int], scores: Sequence[float], defec
 
 
 def defect_type_auroc(labels: Sequence[int], scores: Sequence[float], defect_types: Sequence[str]) -> dict[str, dict]:
-    """One defect type against all normal images (used for geometry-defined defect types in H1)."""
+    """One defect type against all normal images."""
     y = np.asarray(labels).astype(int)
     s = np.asarray(scores, float)
     t = np.asarray(defect_types, dtype=object)

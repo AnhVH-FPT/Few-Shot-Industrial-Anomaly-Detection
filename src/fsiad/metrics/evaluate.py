@@ -1,7 +1,7 @@
 """Category-level evaluation bundle and the metrics.json writer used by every method.
 
 ``evaluate_category`` turns image scores and native-resolution anomaly maps into the full
-pre-registered metric set (image metrics, P-AUROC, AUPRO@0.3, P3 stratification, defect-type
+metric set (image metrics, P-AUROC, AUPRO@0.3, defect-size stratification, defect-type
 AUROC). ``write_metrics_json`` stores it atomically with run metadata and the environment.
 """
 from __future__ import annotations
@@ -21,7 +21,7 @@ from .core import N_BINS, aupro_from_stats, compute_pixel_stats, image_metrics, 
 from .stratified import defect_type_auroc, stratified_image_auroc, stratified_pixel_metrics
 
 SCHEMA_VERSION = 1
-GAUSSIAN_SIGMA = 4.0  # fixed in the pre-registration (Section 2.5)
+GAUSSIAN_SIGMA = 4.0  # smoothing of the anomaly maps
 
 
 def patch_map_to_pixels(patch_scores: np.ndarray, out_hw: tuple[int, int], sigma: float = GAUSSIAN_SIGMA) -> np.ndarray:

@@ -105,7 +105,7 @@ def audit_dataset(rows: list[Sample], state_path: str | Path, resume: bool = Tru
 
 def defect_size_stats(rows: list[Sample], state_path: str | Path, resume: bool = True) -> dict:
     """Per anomalous test image: total defect area fraction and the area fraction of every 8-connected
-    region (the unit of the pre-registered P3 size bins). Dataset characterization only; resumable per category."""
+    region (the unit of the size bins). Dataset characterization only; resumable per category."""
     from scipy import ndimage
 
     struct = np.ones((3, 3), dtype=bool)

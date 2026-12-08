@@ -5,8 +5,7 @@ import pytest
 
 RAW = Path(__file__).resolve().parents[1] / "data" / "raw"
 NEED_IMAGES = ("test_every_file_exists_and_anomalies_have_masks", "test_visa_mvtec_layout_uses_hardlinks_and_binary_masks",
-               "test_real_mask_formats_native_resolution", "test_generator_is_deterministic_and_labels_changes",
-               "test_synthesize_uses_the_supplied_foreground")
+               "test_real_mask_formats_native_resolution")
 
 
 def pytest_collection_modifyitems(items):

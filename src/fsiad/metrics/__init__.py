@@ -1,8 +1,7 @@
-"""Unified, pre-registered metric suite (Phase 2, Step 2.1).
+"""Metrics for anomaly detection.
 
 core        image metrics, histogram P-AUROC / AUPRO at native resolution (PixelStats)
-stratified  P3 defect-size bins and defect-type AUROC
-calibration P4 normalization, split-conformal and conformal-risk-control thresholds, FAR / area
+stratified  defect-size bins and defect-type AUROC
 stats       Wilcoxon signed-rank (pratt), Holm-Bonferroni, bootstrap CI, rank-biserial
 profiler    latency / peak-VRAM measurement (CUDA events)
 evaluate    category bundle + atomic metrics.json writer
